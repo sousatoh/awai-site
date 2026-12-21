@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=12">
 <style>
-.kk-top{display:flex;justify-content:center;padding:clamp(96px,16vw,170px) 20px clamp(56px,8vw,90px)}
+.kk-top{display:flex;flex-direction:column;align-items:center;gap:56px;padding:clamp(96px,16vw,170px) 20px clamp(56px,8vw,90px)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px;margin:0 auto}
 .chip{font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;transition:background .5s,border-color .5s}
 .chip[aria-pressed=true]{background:var(--bg2);border-color:var(--ink)}
@@ -36,6 +36,9 @@
 .ocha p{font-size:15px;margin-top:6px}
 .care{list-style:none;padding:0;margin:0;text-align:center;font-size:15px}
 .care li+li{margin-top:10px}
+.wreath{position:relative;max-width:420px;margin:0 auto;aspect-ratio:900/781;display:flex;align-items:center;justify-content:center;padding:0 22%}
+.wreath img{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.wreath .toi{position:relative;font-size:clamp(16px,2.2vw,19px)}
 .toi{font-size:clamp(19px,2.4vw,22px);line-height:2.1;text-align:center;letter-spacing:.12em}
 .owari{text-align:center;font-size:14px;color:var(--mute);margin-top:56px}
 .again{display:flex;justify-content:center;margin-top:28px}
@@ -65,7 +68,7 @@ dd ul{margin:0;padding-left:1.1em}
 <nav aria-label="メニュー"><a href="#erabu">えらぶ</a><a href="#ocha-no-koto">お茶のこと</a><a href="../kissa/">喫茶室あわい</a></nav>
 </div></header>
 <main>
-<div class="kk-top"><h1 class="tate">からだの声<small>お茶と、ひといき</small></h1></div>
+<div class="kk-top"><h1 class="tate">からだの声<small>お茶と、ひといき</small></h1><img src="img/w/cup.webp" alt="湯気の立つハーブティーのカップ" width="220" style="width:min(220px,56vw)"></div>
 
 <section class="band" id="erabu" style="padding-top:0"><div class="narrow">
 <p class="lead">いまの感じに近いものを、<br>いくつでも選んでください。</p>
@@ -79,12 +82,13 @@ dd ul{margin:0;padding-left:1.1em}
 <h2 class="label" style="margin-top:88px">ひといきのしかた</h2>
 <ul class="care" id="kekka-care"></ul>
 <h2 class="label" style="margin-top:88px">問い</h2>
-<p class="toi" id="kekka-toi"></p>
+<div class="wreath"><img src="img/w/wreath.webp" alt="" loading="lazy"><p class="toi" id="kekka-toi"></p></div>
 <p class="owari">では、画面を閉じて、<br>お湯を沸かしにいきましょう。</p>
 <div class="again"><button id="mouichido">もう一度えらぶ</button></div>
 </div></section>
 
 <section class="band" id="ocha-no-koto"><div class="narrow">
+<img src="img/w/bouquet.webp" alt="" loading="lazy" style="width:130px;margin:0 auto 40px">
 <h2 class="label">お茶のこと</h2>
 <p class="lead" style="margin-bottom:48px">ここに並ぶのは、暮らしの中で親しまれてきたお茶です。<br>香りや味、淹れ方と、気をつけたいことを。</p>
 <div id="zukan"></div>
