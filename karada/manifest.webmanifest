@@ -1,6 +1,6 @@
 {
-  "name": "からだの声",
-  "short_name": "からだの声",
+  "name": "ひといき",
+  "short_name": "ひといき",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

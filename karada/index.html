@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="からだの声">
+<meta name="apple-mobile-web-app-title" content="ひといき">
 <link rel="manifest" href="manifest.webmanifest">
-<title>からだの声｜awai</title>
+<title>ひといき｜awai</title>
 <meta name="description" content="いまの感じに近いものを選ぶと、合いそうなお茶と、ひといきのしかた、問いがひとつ。画面を閉じて、お湯を沸かしにいくための小さな道具です。">
 <meta property="og:site_name" content="awai">
-<meta property="og:title" content="からだの声｜awai">
+<meta property="og:title" content="ひといき｜awai">
 <meta property="og:description" content="いまの感じに近いものを選ぶと、合いそうなお茶と、ひといきのしかた、問いがひとつ。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://awai.space/karada/">
@@ -77,9 +77,9 @@ dd ul{margin:0;padding-left:1.1em}
 <body>
 <main>
 <section class="scr" id="hajime">
-<h1 class="tate">からだの声<small>お茶と、ひといき</small></h1>
+<h1 class="tate">ひといき<small>一日に、いちど</small></h1>
 <img src="img/w/cup.webp" alt="湯気の立つハーブティーのカップ" width="220" style="width:min(200px,50vw)">
-<div class="mae"><button data-go="erabu">はじめる</button><button class="sub" data-go="zukan">お茶のこと</button></div>
+<div class="mae"><button id="hajimeru">はじめる</button><button class="sub" data-go="zukan">お茶のこと</button></div>
 </section>
 
 <section class="scr" id="erabu"><div class="band"><div class="narrow">
@@ -96,7 +96,8 @@ dd ul{margin:0;padding-left:1.1em}
 <h2 class="label" style="margin-top:88px">問い</h2>
 <div class="wreath"><img src="img/w/wreath.webp" alt="" loading="lazy"><p class="toi" id="kekka-toi"></p></div>
 <p class="owari">では、画面を閉じて、<br>お湯を沸かしにいきましょう。</p>
-<div class="nav2"><button class="modoru" id="mouichido">もう一度えらぶ</button><button class="modoru" data-go="zukan">お茶のこと</button></div>
+<p class="owari" id="mata" hidden>きょうのひといきは、ここまで。<br>また、あした。</p>
+<div class="nav2"><button class="modoru" data-go="zukan">お茶のこと</button></div>
 </div></div></section>
 
 <section class="scr" id="zukan"><div class="band"><div class="narrow">
@@ -134,14 +135,25 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   const picked=()=>[...document.querySelectorAll('.chip[aria-pressed=true]')].map(b=>d.moods[+b.dataset.i]);
   $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('hiraku').disabled=!picked().length});
   const top=(ls,n)=>{const s={};ls.forEach(l=>l.forEach((k,i)=>s[k]=(s[k]||0)+3-Math.min(i,2)));return Object.keys(s).sort((a,b)=>s[b]-s[a]).slice(0,n)};
+  const today=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
+  const load=()=>{try{const r=JSON.parse(localStorage.getItem('hitoiki')||'null');return r&&r.d===today()?r:null}catch(e){return null}};
+  const render=r=>{
+    $('kekka-ocha').innerHTML=r.h.map(n=>H[n]).filter(Boolean).map(h=>`<div><img src="${esc(h.img)}" alt="${esc(h.n)}の絵"><h3>${esc(h.n)}<small>${esc(h.k)}</small></h3><p>${esc(h.kaori)}</p><p class="small">淹れ方　${esc(h.ire)}</p><p class="small">気をつけたいこと　${esc(h.chui[0])}</p></div>`).join('');
+    $('kekka-care').innerHTML=r.c.map(k=>`<li>${esc(d.care[k]||'')}</li>`).join('');
+    $('kekka-toi').textContent=r.q;
+  };
+  const sumi=()=>{const r=load();$('hajimeru').textContent=r?'きょうのひといき':'はじめる';return r};
+  sumi();
+  $('hajimeru').addEventListener('click',()=>{const r=sumi();if(r){render(r);$('mata').hidden=false;show('kekka')}else show('erabu')});
   $('hiraku').addEventListener('click',()=>{
+    const z=load();if(z){render(z);$('mata').hidden=false;show('kekka');return}
     const p=picked();
-    $('kekka-ocha').innerHTML=top(p.map(m=>m.h),2).map(n=>H[n]).map(h=>`<div><img src="${esc(h.img)}" alt="${esc(h.n)}の絵"><h3>${esc(h.n)}<small>${esc(h.k)}</small></h3><p>${esc(h.kaori)}</p><p class="small">淹れ方　${esc(h.ire)}</p><p class="small">気をつけたいこと　${esc(h.chui[0])}</p></div>`).join('');
-    $('kekka-care').innerHTML=top(p.map(m=>m.c),2).map(k=>`<li>${esc(d.care[k])}</li>`).join('');
-    $('kekka-toi').textContent=p[Math.floor(Math.random()*p.length)].q;
+    const r={d:today(),h:top(p.map(m=>m.h),2),c:top(p.map(m=>m.c),2),q:p[Math.floor(Math.random()*p.length)].q};
+    try{localStorage.setItem('hitoiki',JSON.stringify(r))}catch(e){}
+    render(r);$('mata').hidden=true;sumi();
+    document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('hiraku').disabled=true;
     show('kekka');
   });
-  $('mouichido').addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('hiraku').disabled=true;show('erabu')});
 });
 }
 </script>
