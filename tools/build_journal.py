@@ -130,7 +130,7 @@ def zenbun_page(x, nx):
 <article class="zenbun">
 {paras}
 </article>
-<aside class="next-diary"><p class="label">次の日記</p><a href="../../{e(nx["slug"])}/"><span class="t">{e(nx["title"])}</span><span class="p">{lines(nx.get("feature") or nx["passages"][0])}</span><span class="w">{e(nx["date"])}　{e(nx["place"])}</span></a></aside>
+<aside class="next-diary"><p class="label">次の日記</p><a href="../../{e(nx["slug"])}/{"zenbun/" if nx.get("original") else ""}"><span class="t">{e(nx["title"])}</span><span class="p">{lines(nx.get("feature") or nx["passages"][0])}</span><span class="w">{e(nx["date"])}　{e(nx["place"])}</span></a></aside>
 <p class="after"><a href="../">抜き出した節へ</a><a href="../../">ジャーナルの一覧へ</a></p>
 </main>
 """
