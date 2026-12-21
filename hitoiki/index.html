@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ひといき">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ひといき｜awai</title>
+<meta name="description" content="いまの感じに近いものを選ぶと、合いそうなお茶と、ひといきのしかた、問いがひとつ。画面を閉じて、お湯を沸かしにいくための小さな道具です。">
+<meta property="og:site_name" content="awai">
+<meta property="og:title" content="ひといき｜awai">
+<meta property="og:description" content="いまの感じに近いものを選ぶと、合いそうなお茶と、ひといきのしかた、問いがひとつ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awai.space/hitoiki/">
+<meta property="og:image" content="https://awai.space/assets/img/teapot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=12">
+<style>
+html{scroll-padding-top:0}
+body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+.scr{display:none;min-height:100dvh;opacity:0;transition:opacity 1s ease}
+.scr.show{display:block}
+.scr.on{opacity:1}
+.scr .band{padding:clamp(48px,9vw,100px) max(6vw,22px) 72px}
+#hajime.show{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:40px 20px}
+.mae{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:8px}
+.mae button,.modoru{font:inherit;font-size:14px;letter-spacing:.3em;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:8px 4px;min-height:44px;cursor:pointer}
+.mae .sub,.modoru{font-size:12px;color:var(--mute);border-bottom-color:var(--line);letter-spacing:.24em}
+.nav2{display:flex;justify-content:center;gap:36px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px;margin:0 auto}
+.chip{font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;transition:background .5s,border-color .5s}
+.chip[aria-pressed=true]{background:var(--bg2);border-color:var(--ink)}
+.go{display:flex;justify-content:center;margin-top:48px}
+.go button{font:inherit;font-size:14px;letter-spacing:.3em;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:8px 4px;min-height:44px;cursor:pointer}
+.go button:disabled{opacity:.3;cursor:default}
+.ocha{border-top:1px solid var(--line)}
+.ocha>div{padding:28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 20px;align-items:start}
+.ocha>div img{grid-row:span 4;width:88px}
+.ocha>div>*:not(img){grid-column:2}
+.ocha h3{font-size:20px;letter-spacing:.16em}
+.ocha h3 small{font-size:12px;color:var(--mute);letter-spacing:.2em;margin-left:1em}
+.ocha p{font-size:15px;margin-top:6px}
+.care{list-style:none;padding:0;margin:0;text-align:center;font-size:15px}
+.care li+li{margin-top:10px}
+.wreath{position:relative;max-width:420px;margin:0 auto;aspect-ratio:900/781;display:flex;align-items:center;justify-content:center;padding:0 22%}
+.wreath img{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.wreath .toi{position:relative;font-size:clamp(16px,2.2vw,19px)}
+.toi{font-size:clamp(19px,2.4vw,22px);line-height:2.1;text-align:center;letter-spacing:.12em}
+.owari{text-align:center;font-size:14px;color:var(--mute);margin-top:56px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary img{width:44px;height:58px;flex:none;object-fit:contain}
+summary{align-items:center}
+.zu{width:140px;max-height:200px;object-fit:contain;margin:4px auto 8px}
+summary b{font-weight:400;font-size:18px;letter-spacing:.16em}
+summary span{font-size:12px;color:var(--mute);letter-spacing:.2em;flex:1}
+summary::after{content:"＋";color:var(--mute);font-size:14px}
+details[open] summary::after{content:"－"}
+dl{margin:0 0 28px;font-size:14px;line-height:2}
+dt{font-size:12px;color:var(--mute);letter-spacing:.24em;margin-top:14px}
+dd{margin:2px 0 0}
+dd ul{margin:0;padding-left:1.1em}
+.chui{font-size:13px;color:var(--mute);line-height:2;border-top:1px solid var(--line);padding-top:24px;margin-top:64px}
+@media (prefers-reduced-motion:reduce){.scr,.chip{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="scr" id="hajime">
+<h1 class="tate">ひといき<small>一日に、いちど</small></h1>
+<img src="img/w/cup.webp" alt="湯気の立つハーブティーのカップ" width="220" style="width:min(200px,50vw)">
+<div class="mae"><button id="hajimeru">はじめる</button><button class="sub" data-go="zukan">お茶のこと</button></div>
+</section>
+
+<section class="scr" id="erabu"><div class="band"><div class="narrow">
+<p class="lead">いまの感じに近いものを、<br>いくつでも選んでください。</p>
+<div class="chips" id="chips"></div>
+<div class="go"><button id="hiraku" disabled>ひらく</button></div>
+</div></div></section>
+
+<section class="scr" id="kekka" style="background:var(--bg2)"><div class="band"><div class="narrow">
+<h2 class="label">添えるなら、このお茶を</h2>
+<div class="ocha" id="kekka-ocha"></div>
+<h2 class="label" style="margin-top:88px">ひといきのしかた</h2>
+<ul class="care" id="kekka-care"></ul>
+<h2 class="label" style="margin-top:88px">問い</h2>
+<div class="wreath"><img src="img/w/wreath.webp" alt="" loading="lazy"><p class="toi" id="kekka-toi"></p></div>
+<p class="owari">では、画面を閉じて、<br>お湯を沸かしにいきましょう。</p>
+<p class="owari" id="mata" hidden>きょうのひといきは、ここまで。<br>また、あした。</p>
+<div class="nav2"><button class="modoru" data-go="zukan">お茶のこと</button></div>
+</div></div></section>
+
+<section class="scr" id="zukan"><div class="band"><div class="narrow">
+<img src="img/w/bouquet.webp" alt="" loading="lazy" style="width:130px;margin:0 auto 40px">
+<h2 class="label">お茶のこと</h2>
+<p class="lead" style="margin-bottom:48px">ここに並ぶのは、暮らしの中で親しまれてきたお茶です。<br>香りや味、淹れ方と、気をつけたいことを。</p>
+<div id="zukan-list"></div>
+<p class="chui">ここでご紹介しているのは、お茶の香りや楽しみ方とセルフケアのひとつの提案で、病気の診断や治療、予防を目的としたものではありません。気になる不調が続くときは、医療機関にご相談ください。妊娠中・授乳中の方、お薬を飲んでいる方、持病のある方は、ハーブを取り入れる前に医師・薬剤師にご相談ください。はじめてのハーブは薄めに、少しずつ。からだに合わないと感じたら、やめてください。</p>
+<div class="nav2"><button class="modoru" data-back>もどる</button></div>
+<p class="small center" style="margin-top:56px;color:var(--mute)">awai　喫茶室あわい</p>
+</div></div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let cur=null;
+const show=(id,push=true)=>{
+  if(cur===id)return;
+  const n=$(id),o=cur&&$(cur);
+  if(o){o.classList.remove('on','show')}
+  n.classList.add('show');scrollTo(0,0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));
+  if(push)history.pushState({id},'');
+  cur=id;
+};
+history.replaceState({id:'hajime'},'');show('hajime',false);
+addEventListener('popstate',e=>show((e.state&&e.state.id)||'hajime',false));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);if(e.target.closest('[data-back]'))history.back()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data.json').then(r=>r.json()).then(d=>{
+  const H=Object.fromEntries(d.herbs.map(h=>[h.n,h]));
+  $('chips').innerHTML=d.moods.map((m,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${esc(m.t)}</button>`).join('');
+  $('zukan-list').innerHTML=d.herbs.map(h=>`<details><summary><img src="${esc(h.img)}" alt="" loading="lazy"><b>${esc(h.n)}</b><span>${esc(h.k)}</span></summary><img class="zu" src="${esc(h.img)}" alt="${esc(h.n)}の絵" loading="lazy"><dl><dt>香りと味</dt><dd>${esc(h.kaori)}</dd><dt>暮らしの中で</dt><dd>${esc(h.kurashi)}</dd><dt>淹れ方</dt><dd>${esc(h.ire)}</dd><dt>気をつけたいこと</dt><dd><ul>${h.chui.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></dd></dl></details>`).join('');
+  const picked=()=>[...document.querySelectorAll('.chip[aria-pressed=true]')].map(b=>d.moods[+b.dataset.i]);
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('hiraku').disabled=!picked().length});
+  const top=(ls,n)=>{const s={};ls.forEach(l=>l.forEach((k,i)=>s[k]=(s[k]||0)+3-Math.min(i,2)));return Object.keys(s).sort((a,b)=>s[b]-s[a]).slice(0,n)};
+  const today=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
+  const load=()=>{try{const r=JSON.parse(localStorage.getItem('hitoiki')||'null');return r&&r.d===today()?r:null}catch(e){return null}};
+  const render=r=>{
+    $('kekka-ocha').innerHTML=r.h.map(n=>H[n]).filter(Boolean).map(h=>`<div><img src="${esc(h.img)}" alt="${esc(h.n)}の絵"><h3>${esc(h.n)}<small>${esc(h.k)}</small></h3><p>${esc(h.kaori)}</p><p class="small">淹れ方　${esc(h.ire)}</p><p class="small">気をつけたいこと　${esc(h.chui[0])}</p></div>`).join('');
+    $('kekka-care').innerHTML=r.c.map(k=>`<li>${esc(d.care[k]||'')}</li>`).join('');
+    $('kekka-toi').textContent=r.q;
+  };
+  const sumi=()=>{const r=load();$('hajimeru').textContent=r?'きょうのひといき':'はじめる';return r};
+  sumi();
+  $('hajimeru').addEventListener('click',()=>{const r=sumi();if(r){render(r);$('mata').hidden=false;show('kekka')}else show('erabu')});
+  $('hiraku').addEventListener('click',()=>{
+    const z=load();if(z){render(z);$('mata').hidden=false;show('kekka');return}
+    const p=picked();
+    const r={d:today(),h:top(p.map(m=>m.h),2),c:top(p.map(m=>m.c),2),q:p[Math.floor(Math.random()*p.length)].q};
+    try{localStorage.setItem('hitoiki',JSON.stringify(r))}catch(e){}
+    render(r);$('mata').hidden=true;sumi();
+    document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('hiraku').disabled=true;
+    show('kekka');
+  });
+});
+}
+</script>
+</body>
+</html>
