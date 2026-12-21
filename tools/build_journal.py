@@ -119,7 +119,7 @@ for x in xs:
     d = J / x["slug"]; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(entry_page(x), encoding="utf-8")
 # ホームの「今日のことば」用。全ての節を一つの表にする。
-kotoba = [{"t": t, "date": x["date"], "place": x["place"], "slug": x["slug"]}
+kotoba = [{"t": t, "title": x["title"], "date": x["date"], "place": x["place"], "slug": x["slug"]}
           for x in xs for t in x["passages"]]
 (J / "kotoba.json").write_text(json.dumps(kotoba, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(xs), "entries,", len(kotoba), "passages")
