@@ -55,15 +55,16 @@ h1,h2,h3{font-weight:400;margin:0}
   .hero .words{padding:72px 24px 24px}
 }
 
-/* ひと呼吸 */
-.breath{display:flex;flex-direction:column;align-items:center;gap:24px;padding:72px 20px 24px}
-.rings{position:relative;width:168px;height:168px;display:grid;place-items:center}
-.rings i{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ring1);animation:ring 12s ease-in-out infinite}
-.rings i+i{inset:22px;border-color:var(--ring2)}
-.rings span{position:relative;font-size:13px;letter-spacing:.4em;animation:word 12s ease-in-out infinite}
-@keyframes ring{0%,100%{transform:scale(.6);opacity:.55}50%{transform:scale(1);opacity:1}}
-@keyframes word{0%,100%{opacity:.45}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.rings i,.rings span{animation:none}html{scroll-behavior:auto}}
+/* ひと呼吸（言葉なし。吸う約5秒・とどまる・吐く約8秒、14秒でひとめぐり） */
+.breath{display:flex;justify-content:center;padding:112px 20px 88px}
+.rings{position:relative;width:220px;height:220px}
+.rings b,.rings i{position:absolute;inset:0;border-radius:50%;animation:14s cubic-bezier(.45,0,.55,1) infinite}
+.rings b{background:radial-gradient(circle at 42% 40%,rgba(201,146,114,.42),rgba(201,146,114,.2) 38%,rgba(169,188,200,.26) 60%,rgba(169,188,200,0) 71%);animation-name:orb}
+.rings i{border:1px solid var(--ring1);opacity:0;animation-name:ripple}
+.rings i+i{border-color:var(--ring2);animation-delay:.9s}
+@keyframes orb{0%,100%{transform:scale(.46);opacity:.6}36%,46%{transform:scale(.84);opacity:1}}
+@keyframes ripple{0%{transform:scale(.46);opacity:0}36%{transform:scale(.8);opacity:.5}46%{transform:scale(.84);opacity:.45}78%{transform:scale(1.04);opacity:0}100%{transform:scale(1.04);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rings b,.rings i{animation:none}.rings b{transform:scale(.8)}html{scroll-behavior:auto}}
 
 /* 線で区切った並び */
 .rows{border-top:1px solid var(--line)}
