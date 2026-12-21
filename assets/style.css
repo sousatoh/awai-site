@@ -105,7 +105,7 @@ h1,h2,h3{font-weight:400;margin:0}
 /* 写真と文の二段 */
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center}
 .split img{width:100%;border-radius:2px}
-.wide{max-width:960px;margin:72px auto 0;padding:0 24px}
+.wide{max-width:960px;margin:72px auto;padding:0 24px}
 .wide img{width:100%;border-radius:2px}
 
 /* 下の帯 */
@@ -143,3 +143,45 @@ h1,h2,h3{font-weight:400;margin:0}
 .after[hidden]{display:none}
 @media (max-width:600px){.reader .leaf{font-size:17px;height:56vh}.j-list a{height:380px}.j-list .t{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.reader .leaf{transition:none}}
+
+/* サービスのページ（空気感と間：箱を使わず、細い線と余白で区切る） */
+.hero.solo{grid-template-columns:1fr;min-height:min(70vh,620px);background:linear-gradient(var(--bg),var(--bg2))}
+.hero.solo .words{padding:120px 24px 96px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:56px 72px}
+.pair h3,.sub{font-size:16px;letter-spacing:.2em;margin-bottom:14px}
+.pair p{font-size:15px;line-height:2.3}
+.sub{text-align:center;margin:72px 0 28px;color:var(--mute);font-size:14px}
+.dots{list-style:none;margin:0 auto;padding:0;max-width:560px}
+.dots li{padding:14px 0 14px 1.6em;position:relative;font-size:15px;line-height:2.1}
+.dots li::before{content:"";position:absolute;left:0;top:1.35em;width:.7em;height:1px;background:var(--ring1)}
+.steps{list-style:none;counter-reset:s;margin:0 auto;padding:0;max-width:560px}
+.steps li{counter-increment:s;padding:20px 0 20px 3em;position:relative;font-size:15px;line-height:2.1;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:.4em;top:20px;color:var(--ring1);font-size:14px}
+.steps b{display:block;font-weight:400;letter-spacing:.12em}
+.facts{display:grid;grid-template-columns:minmax(8em,auto) 1fr;margin:40px auto 0;max-width:640px;border-top:1px solid var(--line)}
+.facts dt,.facts dd{margin:0;padding:22px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:2.1}
+.facts dt{color:var(--mute);padding-right:28px;letter-spacing:.1em}
+@media (max-width:600px){.facts{grid-template-columns:1fr}.facts dt{border-bottom:0;padding-bottom:0}.facts dd{padding-top:6px}}
+.price{text-align:center;margin:56px 0 12px;font-size:18px;letter-spacing:.16em}
+.price span{display:block;font-size:12px;color:var(--mute);letter-spacing:.1em}
+.faq{max-width:640px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 2em 22px 0;position:relative;font-size:15px;letter-spacing:.08em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:.4em;top:50%;width:9px;height:9px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .4s ease}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 26px;font-size:14px;line-height:2.2;color:var(--mute)}
+.cta{text-align:center;background:var(--sky)}
+/* 節と節のあいだの「間」：細い縦の線がひとつ */
+.band+.band::before,.wide+.band::before,.band+.quiet::before,.quiet+.band::before{content:"";display:block;width:1px;height:56px;margin:-56px auto 56px;background:linear-gradient(transparent,var(--line))}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+.more{max-width:640px;margin:40px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.more>summary{cursor:pointer;list-style:none;padding:20px 0;text-align:center;font-size:14px;letter-spacing:.2em;color:var(--mute)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"＋";margin-left:.8em;font-size:12px}
+.more[open]>summary::after{content:"－"}
+.more>div{padding:0 0 32px}
+.more .facts,.more .faq{margin-top:0}
+.quiet{padding:clamp(72px,10vw,120px) 24px;text-align:center}
+.quiet p{font-size:14px;line-height:2.6;color:var(--mute)}
