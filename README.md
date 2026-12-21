@@ -7,3 +7,6 @@
 - `kissa/` 喫茶室あわい
 - `midlife/` 中年期のゆらぎについて
 - `assets/` 共通のスタイルと画像
+
+## 見た目（style.css）を変えたとき
+ブラウザが古いstyle.cssを覚えていて新しい見た目が出ないことがあるので、style.cssを変えたら各HTMLと tools/build_journal.py の `style.css?v=数字` の数字を一つ上げる。
