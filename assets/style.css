@@ -1,0 +1,116 @@
+/* awai.space — 共通のスタイル */
+@import url("https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600&display=swap");
+
+:root{
+  --bg:#F7F5F0; --bg2:#EFEBE4; --sky:#E6ECEE;
+  --ink:#3F3B37; --mute:#736C65; --line:#DCD5CA;
+  --warm:#9A6E52; --cool:#5F7887; --ring1:#C99272; --ring2:#A9BCC8;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/2.2 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  letter-spacing:.06em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-underline-offset:.35em;text-decoration-thickness:1px}
+a:hover{color:var(--warm)}
+:focus-visible{outline:2px solid var(--ring1);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{font-weight:400;margin:0}
+
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.94);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid #E6E1D8}
+.top .in{max-width:1200px;margin:0 auto;padding:12px max(4vw,18px);
+  display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:30px}
+.brand span{font-size:17px;letter-spacing:.36em}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;font-size:13px}
+.top nav a{text-decoration:none;padding:12px 0}
+.pill{display:inline-block;text-decoration:none;padding:8px 18px !important;
+  border:1px solid var(--ink);border-radius:999px;line-height:1.6;font-size:13px}
+.pill:hover{background:var(--ink);color:var(--bg)}
+
+/* 共通の部品 */
+.band{padding:clamp(88px,12vw,150px) max(5vw,20px)}
+.wrap{max-width:960px;margin:0 auto}
+.narrow{max-width:600px;margin:0 auto}
+.label{font-size:13px;letter-spacing:.4em;color:var(--mute);text-align:center;margin-bottom:48px}
+.lead{text-align:center;font-size:15px;max-width:520px;margin:0 auto 64px}
+.prose p+p{margin-top:2em}
+.small{font-size:13px;color:var(--mute)}
+.center{text-align:center}
+
+/* はじまり（写真と縦書き） */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(86vh,820px)}
+.hero .photo{position:relative;overflow:hidden}
+.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .words{display:flex;align-items:center;justify-content:center;padding:64px 24px}
+.tate{writing-mode:vertical-rl;font-size:clamp(24px,2.6vw,32px);line-height:2.4;letter-spacing:.32em}
+.tate small{display:block;font-size:13px;letter-spacing:.4em;color:var(--mute);margin-inline-start:2.4em;padding-top:5em}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .photo{aspect-ratio:4/5}
+  .hero .words{padding:72px 24px 24px}
+}
+
+/* ひと呼吸 */
+.breath{display:flex;flex-direction:column;align-items:center;gap:24px;padding:72px 20px 24px}
+.rings{position:relative;width:168px;height:168px;display:grid;place-items:center}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ring1);animation:ring 12s ease-in-out infinite}
+.rings i+i{inset:22px;border-color:var(--ring2)}
+.rings span{position:relative;font-size:13px;letter-spacing:.4em;animation:word 12s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:scale(.6);opacity:.55}50%{transform:scale(1);opacity:1}}
+@keyframes word{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rings i,.rings span{animation:none}html{scroll-behavior:auto}}
+
+/* 線で区切った並び */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 40px;padding:44px 0;border-bottom:1px solid var(--line)}
+.row .when{font-size:13px;color:var(--mute)}
+.row h3{font-size:20px;letter-spacing:.14em;margin-top:4px}
+.row.main h3{font-size:24px}
+.row .desc{font-size:15px}
+.row .meta{margin-top:12px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 20px}
+.row h3 a{text-decoration:none}
+
+/* 扉 */
+.door{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none;max-width:360px;margin:0 auto}
+.door .arch{width:100%;aspect-ratio:3/4;border-radius:180px 180px 2px 2px;overflow:hidden;background:var(--bg2)}
+.door .arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease}
+.door:hover .arch img{transform:scale(1.03)}
+.door .under{font-size:13px;letter-spacing:.2em;border-bottom:1px solid var(--ink);line-height:1.8}
+@media (prefers-reduced-motion:reduce){.door .arch img{transition:none}}
+
+/* 四つ並び */
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:40px}
+.four h3{font-size:16px;letter-spacing:.14em;margin-bottom:6px}
+.four p{font-size:14px;line-height:2}
+
+/* 人 */
+.person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+.person img{width:180px;height:180px;border-radius:50%;object-fit:cover}
+@media (max-width:640px){.person{grid-template-columns:1fr;justify-items:center}}
+
+/* 風のたより */
+.letter{background:var(--sky)}
+.letter form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.letter input{flex:1 1 200px;height:48px;padding:0 16px;font:inherit;font-size:16px;border:1px solid #C5CDD1;border-radius:2px;background:#fff;color:var(--ink)}
+.btn{height:48px;padding:0 28px;font:inherit;font-size:14px;letter-spacing:.2em;border:0;border-radius:2px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:#2c2926;color:var(--bg)}
+.vh{position:absolute;left:-9999px}
+
+/* 写真と文の二段 */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center}
+.split img{width:100%;border-radius:2px}
+
+/* 下の帯 */
+.foot{border-top:1px solid #E6E1D8}
+.foot .in{max-width:1200px;margin:0 auto;padding:64px max(4vw,18px) 72px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;font-size:13px;color:var(--mute);line-height:2.3}
+.foot .col{display:flex;flex-direction:column;align-items:flex-start}
+.foot .col a{color:var(--mute);text-decoration:none}
+.foot .col a:hover{color:var(--ink)}
+.foot .brand span{color:var(--ink)}
+@media (max-width:600px){.top nav a:not(.pill){display:none}}
