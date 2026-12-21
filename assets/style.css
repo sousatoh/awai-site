@@ -232,3 +232,10 @@ h1,h2,h3{font-weight:400;margin:0}
 .next-diary .p{display:block;font-size:14px;color:var(--mute);line-height:2.2;margin:14px 0 10px}
 .next-diary .w{display:block;font-size:12px;color:var(--mute);letter-spacing:.2em}
 .next-diary a:hover .t{color:var(--warm)}
+
+/* 一覧は言葉が主役: 一節を大きく、題と日付は小さく添える */
+.j-list .p{font-size:19px;color:var(--ink);letter-spacing:.14em;line-height:2.4;padding-top:0}
+.j-list .t{font-size:13px;color:var(--mute);letter-spacing:.22em;margin-inline-start:2.2em;padding-top:3em}
+.j-list .w{font-size:11px;margin-inline-start:.6em;padding-top:3em}
+.j-list a:hover .p{color:var(--warm)}
+@media (max-width:600px){.j-list .p{font-size:17px}.j-list .t{font-size:13px}}
