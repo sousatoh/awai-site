@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=10">
+<link rel="stylesheet" href="{up}assets/style.css?v=11">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -123,8 +123,24 @@ def read_original(path):
 
 
 
+PHOTO = re.compile(r"^写真[:：]\s*([^｜|]+?)\s*(?:[｜|]\s*(.*))?$")
+
+def block_html(g, b):
+    """一つの塊をHTMLに。「写真：ファイル名｜ひとこと」の行は写真に。
+    写真は原本と同じフォルダ（journal/originals/）に置き、サイトには journal/img/ へ写して出す。"""
+    m = PHOTO.match(b.strip())
+    if m:
+        f, cap = m.group(1).strip(), (m.group(2) or "").strip()
+        src = J / "originals" / f
+        if src.exists():
+            (J / "img").mkdir(exist_ok=True)
+            (J / "img" / f).write_bytes(src.read_bytes())
+        fc = f"<figcaption>{e(cap)}</figcaption>" if cap else ""
+        return f'<figure{" class=\"ma\"" if g else ""}><img src="../../img/{e(f)}" alt="{e(cap)}" loading="lazy">{fc}</figure>'
+    return f'<p{" class=\"ma\"" if g else ""}>{lines(b)}</p>'
+
 def zenbun_page(x, nx):
-    paras = "\n".join(f'<p{" class=\"ma\"" if g else ""}>{lines(b)}</p>' for g, b in read_original(x["original"]))
+    paras = "\n".join(block_html(g, b) for g, b in read_original(x["original"]))
     body = f"""<main class="zenbun-page">
 <h1 class="j-title"><span>{e(x["title"])}</span><small>{e(x["date"])}　{e(x["place"])}</small></h1>
 <article class="zenbun">
