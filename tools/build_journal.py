@@ -5,7 +5,7 @@
 entries.json は新しい日記を先頭に足していく（一覧はこの順に並ぶ）。
 passages の一つひとつが一節。改行はそのまま行の区切りになる。
 """
-import html, json, pathlib
+import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 J = ROOT / "journal"
@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=7">
+<link rel="stylesheet" href="{up}assets/style.css?v=8">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -79,8 +79,12 @@ document.querySelector('.reader').classList.add('js');document.querySelector('.t
 def entry_page(x):
     desc = x["passages"][0].replace("\n", "")
     leaves = "\n".join(f'<div class="leaf"><p>{lines(p)}</p></div>' for p in x["passages"])
-    full = (f'<a href="{e(x["full"])}" target="_blank" rel="noopener">全文を読む（note）</a>'
-            if x.get("full") else "")
+    if x.get("original"):
+        full = '<a href="zenbun/">全文を読む</a>'
+    elif x.get("full"):
+        full = f'<a href="{e(x["full"])}" target="_blank" rel="noopener">全文を読む（note）</a>'
+    else:
+        full = ""
     body = f"""<main class="reader-page">
 <h1 class="j-title"><span>{e(x["title"])}</span><small>{e(x["date"])}　{e(x["place"])}</small></h1>
 <div class="reader" aria-live="polite">
@@ -95,6 +99,45 @@ def entry_page(x):
 </main>
 {READER_JS}"""
     return head(f'{x["title"]}｜ジャーナル｜awai', desc, f'journal/{x["slug"]}/', 2) + body + foot(2)
+
+def read_original(path):
+    """原本（Markdown）を読み、本文を段落と「間」に分ける。
+    空行1つ＝段落の区切り、空行2つ以上＝大きな間。"""
+    t = (J / path).read_text(encoding="utf-8")
+    if t.startswith("---"):
+        t = t.split("---", 2)[2]
+    blocks, gap = [], False
+    for chunk in re.split(r"(\n\s*\n)", t.strip()):
+        if not chunk.strip():
+            gap = chunk.count("\n") >= 3
+            continue
+        blocks.append((gap, chunk.strip("\n")))
+        gap = False
+    return blocks
+
+ZENBUN_JS = """<script>
+{const z=document.querySelector('.zenbun');
+// PCでは、ふつうのホイール操作で縦書きの本文が右から左へ進むように
+z.addEventListener('wheel',ev=>{if(getComputedStyle(z).writingMode!=='vertical-rl'||Math.abs(ev.deltaX)>Math.abs(ev.deltaY))return;
+ const max=z.scrollWidth-z.clientWidth,at=-z.scrollLeft;
+ if((ev.deltaY>0&&at>=max-1)||(ev.deltaY<0&&at<=0))return;
+ ev.preventDefault();z.scrollLeft-=ev.deltaY},{passive:false});}
+</script>
+"""
+
+def zenbun_page(x):
+    paras = "\n".join(f'<p{" class=\"ma\"" if g else ""}>{lines(b)}</p>' for g, b in read_original(x["original"]))
+    note = (f'<a href="{e(x["full"])}" target="_blank" rel="noopener">noteで読む</a>' if x.get("full") else "")
+    body = f"""<main class="zenbun-page">
+<h1 class="j-title"><span>{e(x["title"])}</span><small>{e(x["date"])}　{e(x["place"])}</small></h1>
+<article class="zenbun" tabindex="0" aria-label="本文">
+{paras}
+</article>
+<p class="zb-hint" aria-hidden="true">← 左へ読みすすめる</p>
+{ZENBUN_JS}<p class="after"><a href="../">抜き出した節へ</a><a href="../../">ジャーナルの一覧へ</a>{note}</p>
+</main>
+"""
+    return head(f'{x["title"]}（全文）｜ジャーナル｜awai', x["passages"][0].replace("\n", ""), f'journal/{x["slug"]}/zenbun/', 3) + body + foot(3)
 
 def year(x):
     return x["date"][:4]
@@ -139,6 +182,9 @@ xs = json.loads((J / "entries.json").read_text(encoding="utf-8"))
 for x in xs:
     d = J / x["slug"]; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(entry_page(x), encoding="utf-8")
+    if x.get("original"):
+        z = d / "zenbun"; z.mkdir(exist_ok=True)
+        (z / "index.html").write_text(zenbun_page(x), encoding="utf-8")
 # ホームの「今日のことば」用。全ての節を一つの表にする。
 kotoba = [{"t": t, "title": x["title"], "date": x["date"], "place": x["place"], "slug": x["slug"]}
           for x in xs for t in x["passages"]]
