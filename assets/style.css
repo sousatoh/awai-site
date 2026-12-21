@@ -195,3 +195,12 @@ h1,h2,h3{font-weight:400;margin:0}
 .portrait{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto}
 .more>div.prose{padding:0 0 32px}
 .more+.more{margin-top:0;border-top:0}
+
+/* 今日のことば（ホーム） */
+.kotoba[hidden]{display:none}
+.kotoba .kt{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;text-align:start;font-size:18px;line-height:2.4;letter-spacing:.14em;max-height:540px;margin:8px auto 36px;opacity:0;transition:opacity 2.4s ease}
+.kotoba.on .kt{opacity:1}
+.kotoba .kw{font-size:13px;letter-spacing:.2em;color:var(--mute)}
+.kotoba .kw a{color:inherit}
+@media (max-width:600px){.kotoba .kt{font-size:16px;max-height:none}}
+@media (prefers-reduced-motion:reduce){.kotoba .kt{transition:none}}
