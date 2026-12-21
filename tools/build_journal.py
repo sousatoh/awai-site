@@ -9,7 +9,6 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 J = ROOT / "journal"
-NOTION = "https://app.notion.com/p/29b3558cc78f808ea2e6dc6cbeda81ef"
 e = html.escape
 
 def head(title, desc, url, depth):
@@ -31,12 +30,12 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=2">
+<link rel="stylesheet" href="{up}assets/style.css?v=3">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
 <a class="brand" href="{up}"><img src="{up}assets/img/mark.svg" alt=""><span>awai</span></a>
-<nav aria-label="メニュー"><a href="{up}journal/">ジャーナル</a><a href="{up}kissa/">喫茶室あわい</a><a class="pill" href="{NOTION}" target="_blank" rel="noopener">ご予約・ご相談</a></nav>
+<nav aria-label="メニュー"><a href="{up}journal/">ジャーナル</a><a href="{up}kissa/">喫茶室あわい</a><a class="pill" href="{up}annai/#moushikomi">ご予約・ご相談</a></nav>
 </div></header>
 """
 
@@ -44,9 +43,9 @@ def foot(depth):
     up = "../" * depth
     return f"""<footer class="foot"><div class="in">
 <div class="col"><a class="brand" href="{up}"><img src="{up}assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
-<div class="col"><a href="{up}#jikan">ご一緒できる時間</a><a href="{NOTION}" target="_blank" rel="noopener">はじめての方へ</a><a href="{up}midlife/">中年期のゆらぎについて</a></div>
+<div class="col"><a href="{up}#jikan">ご一緒できる時間</a><a href="{up}annai/">はじめての方へ</a><a href="{up}midlife/">中年期のゆらぎについて</a></div>
 <div class="col"><a href="{up}kissa/">喫茶室あわい</a><a href="{up}journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
-<div class="col"><a href="{NOTION}" target="_blank" rel="noopener">ご予約・ご相談</a><a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせ</a><a href="{up}#tayori">風のたより</a></div>
+<div class="col"><a href="{up}annai/#moushikomi">ご予約・ご相談</a><a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせ</a><a href="{up}#tayori">風のたより</a></div>
 </div>
 <p class="small center" style="padding:0 20px 40px">© awai　佐藤 草</p>
 </footer>
