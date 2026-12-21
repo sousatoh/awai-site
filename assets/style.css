@@ -117,3 +117,29 @@ h1,h2,h3{font-weight:400;margin:0}
 .foot .col a:hover{color:var(--ink)}
 .foot .brand span{color:var(--ink)}
 @media (max-width:600px){.top nav a:not(.pill){display:none}}
+
+/* ジャーナル */
+.j-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center;gap:56px 72px}
+.j-list a{display:block;writing-mode:vertical-rl;text-orientation:upright;text-decoration:none;height:360px;padding:28px 24px;border-block:1px solid var(--line)}
+.j-list a span{display:block}
+.j-list .w{margin-inline-start:.8em}
+.j-list a:hover{color:var(--ink);border-color:var(--ring1)}
+.j-list .t{font-size:19px;letter-spacing:.24em}
+.j-list .w{font-size:12px;color:var(--mute);letter-spacing:.2em}
+.j-list .p{font-size:14px;color:var(--mute);letter-spacing:.14em;padding-top:2.5em}
+.reader-page{display:flex;flex-direction:column;align-items:center;padding:48px 20px 64px}
+.j-title{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;letter-spacing:.3em;margin-bottom:40px}
+.j-title small{font-size:12px;color:var(--mute);letter-spacing:.2em}
+.reader{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center;gap:48px}
+.reader .leaf{writing-mode:vertical-rl;text-orientation:upright;height:min(52vh,480px);font-size:19px;line-height:2.4;letter-spacing:.14em;transition:opacity .7s ease}
+.reader.js{min-height:min(52vh,480px)}
+.reader .leaf.fade{opacity:0}
+.turn{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:40px}
+.turn button{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-width:96px;height:44px;cursor:pointer;letter-spacing:.2em}
+.turn button:hover:not(:disabled){border-color:var(--ink)}
+.turn button:disabled{opacity:.35;cursor:default}
+.turn .count{font-size:13px;color:var(--mute);min-width:4em;text-align:center;letter-spacing:.1em}
+.after{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:40px;font-size:14px}
+.after[hidden]{display:none}
+@media (max-width:600px){.reader .leaf{font-size:17px;height:56vh}.j-list a{height:380px}.j-list .t{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.reader .leaf{transition:none}}
