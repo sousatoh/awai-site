@@ -104,6 +104,8 @@ h1,h2,h3{font-weight:400;margin:0}
 /* 写真と文の二段 */
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center}
 .split img{width:100%;border-radius:2px}
+.wide{max-width:960px;margin:72px auto 0;padding:0 24px}
+.wide img{width:100%;border-radius:2px}
 
 /* 下の帯 */
 .foot{border-top:1px solid #E6E1D8}
