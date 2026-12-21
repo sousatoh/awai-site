@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -54,7 +54,7 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
  const k=ks[order[day%ks.length]];
  const kt=document.getElementById('kt');
  k.t.split('\n').forEach((l,i)=>{if(i)kt.append(document.createElement('br'));kt.append(l)});
- const kw=document.getElementById('kw'),tt=document.createElement('span');tt.className='kti';tt.textContent=k.title;kw.append(tt,k.date+'　'+k.place);kw.href='journal/'+k.slug+'/';
+ const kw=document.getElementById('kw'),tt=document.createElement('span');tt.className='kti';tt.textContent=k.title;kw.append(tt,k.date+'　'+k.place);kw.href='journal/'+k.slug+'/'+(k.n>1?'#'+k.n:'');
  const s=document.getElementById('kotoba');s.hidden=false;
  requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('on')));
 }).catch(()=>{});

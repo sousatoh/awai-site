@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=8">
+<link rel="stylesheet" href="{up}assets/style.css?v=9">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -60,10 +60,12 @@ READER_JS = """<script>
 {
 const ls=[...document.querySelectorAll('.reader .leaf')],cn=document.getElementById('count');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-let i=0,busy=false;
+let i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),ls.length-1),busy=false;
+const inv=document.querySelector('.invite');
 function show(){ls.forEach((l,k)=>{l.hidden=k!==i});cn.textContent=(i+1)+' ／ '+ls.length;
  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ls.length-1;
- document.querySelector('.after').hidden=i!==ls.length-1}
+ if(inv)inv.hidden=i!==ls.length-1;
+ history.replaceState(null,'',i?'#'+(i+1):location.pathname)}
 function go(d){const n=i+d;if(n<0||n>=ls.length||busy)return;
  if(still.matches){i=n;show();return}
  busy=true;ls[i].classList.add('fade');setTimeout(()=>{ls[i].classList.remove('fade');i=n;ls[i].classList.add('fade');show();
@@ -80,11 +82,14 @@ def entry_page(x):
     desc = x["passages"][0].replace("\n", "")
     leaves = "\n".join(f'<div class="leaf"><p>{lines(p)}</p></div>' for p in x["passages"])
     if x.get("original"):
-        full = '<a href="zenbun/">全文を読む</a>'
+        href, ext = "zenbun/", ""
     elif x.get("full"):
-        full = f'<a href="{e(x["full"])}" target="_blank" rel="noopener">全文を読む（note）</a>'
+        href, ext = x["full"], ' target="_blank" rel="noopener"'
     else:
-        full = ""
+        href = None
+    full = f'<a href="{e(href)}"{ext}>全文を読む</a>' if href else ""
+    invite = (f'<p class="invite" hidden>この日記の続きは、<a href="{e(href)}"{ext}>全文で</a></p>'
+              if href else "")
     body = f"""<main class="reader-page">
 <h1 class="j-title"><span>{e(x["title"])}</span><small>{e(x["date"])}　{e(x["place"])}</small></h1>
 <div class="reader" aria-live="polite">
@@ -95,6 +100,7 @@ def entry_page(x):
 <span class="count" id="count"></span>
 <button id="prev" type="button">前へ</button>
 </nav>
+{invite}
 <p class="after">{full}<a href="../">ジャーナルの一覧へ</a></p>
 </main>
 {READER_JS}"""
@@ -117,7 +123,7 @@ def read_original(path):
 
 
 
-def zenbun_page(x):
+def zenbun_page(x, nx):
     paras = "\n".join(f'<p{" class=\"ma\"" if g else ""}>{lines(b)}</p>' for g, b in read_original(x["original"]))
     note = (f'<a href="{e(x["full"])}" target="_blank" rel="noopener">noteで読む</a>' if x.get("full") else "")
     body = f"""<main class="zenbun-page">
@@ -125,6 +131,7 @@ def zenbun_page(x):
 <article class="zenbun">
 {paras}
 </article>
+<aside class="next-diary"><p class="label">次の日記</p><a href="../../{e(nx["slug"])}/"><span class="t">{e(nx["title"])}</span><span class="p">{lines(nx.get("feature") or nx["passages"][0])}</span><span class="w">{e(nx["date"])}　{e(nx["place"])}</span></a></aside>
 <p class="after"><a href="../">抜き出した節へ</a><a href="../../">ジャーナルの一覧へ</a>{note}</p>
 </main>
 """
@@ -170,14 +177,14 @@ def index_page(xs):
 
 xs = json.loads((J / "entries.json").read_text(encoding="utf-8"))
 (J / "index.html").write_text(index_page(xs), encoding="utf-8")
-for x in xs:
+for k, x in enumerate(xs):
     d = J / x["slug"]; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(entry_page(x), encoding="utf-8")
     if x.get("original"):
         z = d / "zenbun"; z.mkdir(exist_ok=True)
-        (z / "index.html").write_text(zenbun_page(x), encoding="utf-8")
+        (z / "index.html").write_text(zenbun_page(x, xs[(k + 1) % len(xs)]), encoding="utf-8")
 # ホームの「今日のことば」用。全ての節を一つの表にする。
-kotoba = [{"t": t, "title": x["title"], "date": x["date"], "place": x["place"], "slug": x["slug"]}
-          for x in xs for t in x["passages"]]
+kotoba = [{"t": t, "n": n, "title": x["title"], "date": x["date"], "place": x["place"], "slug": x["slug"]}
+          for x in xs for n, t in enumerate(x["passages"], 1)]
 (J / "kotoba.json").write_text(json.dumps(kotoba, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(xs), "entries,", len(kotoba), "passages")

@@ -141,6 +141,9 @@ h1,h2,h3{font-weight:400;margin:0}
 .turn .count{font-size:13px;color:var(--mute);min-width:4em;text-align:center;letter-spacing:.1em}
 .after{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:40px;font-size:14px}
 .after[hidden]{display:none}
+.after a{font-size:13px;color:var(--mute)}
+.invite{margin-top:36px;font-size:15px;letter-spacing:.16em;text-align:center}
+.invite[hidden]{display:none}
 @media (max-width:600px){.reader .leaf{font-size:17px;height:56vh}.j-list a{height:380px}.j-list .t{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.reader .leaf{transition:none}}
 
@@ -220,3 +223,12 @@ h1,h2,h3{font-weight:400;margin:0}
 .zenbun p{margin:0 0 1.9em}
 .zenbun p.ma{margin-top:4.2em}
 @media (max-width:600px){.zenbun{font-size:15.5px;line-height:2.2}}
+
+/* 全文のあと、次の日記へ */
+.next-diary{margin-top:96px;text-align:center;width:100%;max-width:38em}
+.next-diary::before{content:"";display:block;width:1px;height:48px;margin:0 auto 32px;background:var(--line)}
+.next-diary a{display:block;text-decoration:none;padding:8px 0}
+.next-diary .t{display:block;font-size:17px;letter-spacing:.2em}
+.next-diary .p{display:block;font-size:14px;color:var(--mute);line-height:2.2;margin:14px 0 10px}
+.next-diary .w{display:block;font-size:12px;color:var(--mute);letter-spacing:.2em}
+.next-diary a:hover .t{color:var(--warm)}
