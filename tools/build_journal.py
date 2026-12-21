@@ -115,26 +115,17 @@ def read_original(path):
         gap = False
     return blocks
 
-ZENBUN_JS = """<script>
-{const z=document.querySelector('.zenbun');
-// PCでは、ふつうのホイール操作で縦書きの本文が右から左へ進むように
-z.addEventListener('wheel',ev=>{if(getComputedStyle(z).writingMode!=='vertical-rl'||Math.abs(ev.deltaX)>Math.abs(ev.deltaY))return;
- const max=z.scrollWidth-z.clientWidth,at=-z.scrollLeft;
- if((ev.deltaY>0&&at>=max-1)||(ev.deltaY<0&&at<=0))return;
- ev.preventDefault();z.scrollLeft-=ev.deltaY},{passive:false});}
-</script>
-"""
+
 
 def zenbun_page(x):
     paras = "\n".join(f'<p{" class=\"ma\"" if g else ""}>{lines(b)}</p>' for g, b in read_original(x["original"]))
     note = (f'<a href="{e(x["full"])}" target="_blank" rel="noopener">noteで読む</a>' if x.get("full") else "")
     body = f"""<main class="zenbun-page">
 <h1 class="j-title"><span>{e(x["title"])}</span><small>{e(x["date"])}　{e(x["place"])}</small></h1>
-<article class="zenbun" tabindex="0" aria-label="本文">
+<article class="zenbun">
 {paras}
 </article>
-<p class="zb-hint" aria-hidden="true">← 左へ読みすすめる</p>
-{ZENBUN_JS}<p class="after"><a href="../">抜き出した節へ</a><a href="../../">ジャーナルの一覧へ</a>{note}</p>
+<p class="after"><a href="../">抜き出した節へ</a><a href="../../">ジャーナルの一覧へ</a>{note}</p>
 </main>
 """
     return head(f'{x["title"]}（全文）｜ジャーナル｜awai', x["passages"][0].replace("\n", ""), f'journal/{x["slug"]}/zenbun/', 3) + body + foot(3)
