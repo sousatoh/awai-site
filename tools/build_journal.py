@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=5">
+<link rel="stylesheet" href="{up}assets/style.css?v=6">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -118,4 +118,8 @@ xs = json.loads((J / "entries.json").read_text(encoding="utf-8"))
 for x in xs:
     d = J / x["slug"]; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(entry_page(x), encoding="utf-8")
-print(len(xs), "entries")
+# ホームの「今日のことば」用。全ての節を一つの表にする。
+kotoba = [{"t": t, "title": x["title"], "date": x["date"], "place": x["place"], "slug": x["slug"]}
+          for x in xs for t in x["passages"]]
+(J / "kotoba.json").write_text(json.dumps(kotoba, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+print(len(xs), "entries,", len(kotoba), "passages")

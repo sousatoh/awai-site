@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -37,6 +37,28 @@
 <p>awaiは、その時間をそっと支えるための場所です。佐賀・嬉野の小さな喫茶室と、オンラインの対話の場をひらいています。</p>
 </div>
 </div></section>
+
+<section class="band kotoba" id="kotoba" hidden><div class="narrow center">
+<h2 class="label">今日のことば</h2>
+<p class="kt" id="kt"></p>
+<p class="kw"><a id="kw" href="journal/"></a></p>
+<p class="small" style="margin-top:20px"><a href="journal/">ジャーナルをひらく</a></p>
+</div></section>
+<script>
+fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
+ if(!ks.length)return;
+ const n=new Date(),day=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+ // 一日ごとに一節。続きの節が並ばないよう、決まった順に混ぜてからめぐる
+ const h=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+ const order=ks.map((k,i)=>i).sort((a,b)=>h(ks[a].t)-h(ks[b].t));
+ const k=ks[order[day%ks.length]];
+ const kt=document.getElementById('kt');
+ k.t.split('\n').forEach((l,i)=>{if(i)kt.append(document.createElement('br'));kt.append(l)});
+ const kw=document.getElementById('kw'),tt=document.createElement('span');tt.className='kti';tt.textContent=k.title;kw.append(tt,k.date+'　'+k.place);kw.href='journal/'+k.slug+'/';
+ const s=document.getElementById('kotoba');s.hidden=false;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('on')));
+}).catch(()=>{});
+</script>
 
 <section class="band" id="jikan" style="background:var(--bg2)"><div class="wrap">
 <h2 class="label" style="margin-bottom:16px">ご一緒できる時間</h2>
