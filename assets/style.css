@@ -213,3 +213,10 @@ h1,h2,h3{font-weight:400;margin:0}
 .j-place{text-align:center;font-size:17px;font-weight:400;letter-spacing:.4em;margin-bottom:44px}
 .j-place small{display:block;font-size:12px;letter-spacing:.2em;color:var(--mute);margin-top:10px}
 .j-place::before{content:"";display:block;width:1px;height:48px;margin:0 auto 28px;background:var(--line)}
+
+/* 日記の全文（横書きで、日記帳をひらくように） */
+.zenbun-page{display:flex;flex-direction:column;align-items:center;padding:48px 24px 64px}
+.zenbun{max-width:38em;width:100%;margin-top:24px;font-size:16px;line-height:2.3;letter-spacing:.08em}
+.zenbun p{margin:0 0 1.9em}
+.zenbun p.ma{margin-top:4.2em}
+@media (max-width:600px){.zenbun{font-size:15.5px;line-height:2.2}}
