@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""journal/entries.json から、ジャーナルの一覧と各日記のページをつくる。
+
+使い方: python3 tools/build_journal.py
+entries.json は新しい日記を先頭に足していく（一覧はこの順に並ぶ）。
+passages の一つひとつが一節。改行はそのまま行の区切りになる。
+"""
+import html, json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+J = ROOT / "journal"
+NOTION = "https://app.notion.com/p/29b3558cc78f808ea2e6dc6cbeda81ef"
+e = html.escape
+
+def head(title, desc, url, depth):
+    up = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:site_name" content="awai">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awai.space/{url}">
+<meta property="og:image" content="https://awai.space/assets/img/forest-path.jpg">
+<link rel="icon" href="{up}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{up}assets/style.css">
+</head>
+<body class="journal">
+<header class="top"><div class="in">
+<a class="brand" href="{up}"><img src="{up}assets/img/mark.svg" alt=""><span>awai</span></a>
+<nav aria-label="メニュー"><a href="{up}journal/">ジャーナル</a><a href="{up}kissa/">喫茶室あわい</a><a class="pill" href="{NOTION}" target="_blank" rel="noopener">ご予約・ご相談</a></nav>
+</div></header>
+"""
+
+def foot(depth):
+    up = "../" * depth
+    return f"""<footer class="foot"><div class="in">
+<div class="col"><a class="brand" href="{up}"><img src="{up}assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
+<div class="col"><a href="{up}#jikan">ご一緒できる時間</a><a href="{NOTION}" target="_blank" rel="noopener">はじめての方へ</a><a href="{up}midlife/">中年期のゆらぎについて</a></div>
+<div class="col"><a href="{up}kissa/">喫茶室あわい</a><a href="{up}journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
+<div class="col"><a href="{NOTION}" target="_blank" rel="noopener">ご予約・ご相談</a><a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせ</a><a href="{up}#tayori">風のたより</a></div>
+</div>
+<p class="small center" style="padding:0 20px 40px">© awai　佐藤 草</p>
+</footer>
+</body>
+</html>
+"""
+
+def lines(t):
+    return "<br>".join(e(x) for x in t.split("\n"))
+
+READER_JS = """<script>
+{
+const ls=[...document.querySelectorAll('.reader .leaf')],cn=document.getElementById('count');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let i=0,busy=false;
+function show(){ls.forEach((l,k)=>{l.hidden=k!==i});cn.textContent=(i+1)+' ／ '+ls.length;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ls.length-1;
+ document.querySelector('.after').hidden=i!==ls.length-1}
+function go(d){const n=i+d;if(n<0||n>=ls.length||busy)return;
+ if(still.matches){i=n;show();return}
+ busy=true;ls[i].classList.add('fade');setTimeout(()=>{ls[i].classList.remove('fade');i=n;ls[i].classList.add('fade');show();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>ls[i].classList.remove('fade')));busy=false},700)}
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')go(1);if(ev.key==='ArrowRight')go(-1)});
+document.querySelector('.reader').classList.add('js');document.querySelector('.turn').hidden=false;show();
+}
+</script>
+"""
+
+def entry_page(x):
+    desc = x["passages"][0].replace("\n", "")
+    leaves = "\n".join(f'<div class="leaf"><p>{lines(p)}</p></div>' for p in x["passages"])
+    full = (f'<a href="{e(x["full"])}" target="_blank" rel="noopener">全文を読む（note）</a>'
+            if x.get("full") else "")
+    body = f"""<main class="reader-page">
+<h1 class="j-title"><span>{e(x["title"])}</span><small>{e(x["date"])}　{e(x["place"])}</small></h1>
+<div class="reader" aria-live="polite">
+{leaves}
+</div>
+<nav class="turn" aria-label="一節をめくる" hidden>
+<button id="next" type="button">次へ</button>
+<span class="count" id="count"></span>
+<button id="prev" type="button">前へ</button>
+</nav>
+<p class="after">{full}<a href="../">ジャーナルの一覧へ</a></p>
+</main>
+{READER_JS}"""
+    return head(f'{x["title"]}｜ジャーナル｜awai', desc, f'journal/{x["slug"]}/', 2) + body + foot(2)
+
+def index_page(xs):
+    items = "\n".join(
+        f'<li><a href="{e(x["slug"])}/"><span class="t">{e(x["title"])}</span>'
+        f'<span class="w">{e(x["date"])}　{e(x["place"])}</span>'
+        f'<span class="p">{e(x["passages"][0].split(chr(10))[0])}</span></a></li>' for x in xs)
+    body = f"""<main>
+<section class="band"><div class="wrap">
+<h1 class="label">ジャーナル</h1>
+<p class="lead">書きためてきた日記のなかから、いくつかを選んで。</p>
+<ul class="j-list">
+{items}
+</ul>
+</div></section>
+</main>
+"""
+    return head("ジャーナル｜awai", "佐藤 草が書きためてきた日記から、いくつかを選んで縦書きで。", "journal/", 1) + body + foot(1)
+
+xs = json.loads((J / "entries.json").read_text(encoding="utf-8"))
+(J / "index.html").write_text(index_page(xs), encoding="utf-8")
+for x in xs:
+    d = J / x["slug"]; d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(entry_page(x), encoding="utf-8")
+print(len(xs), "entries")

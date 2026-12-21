@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅立つことを決めたなら｜ジャーナル｜awai</title>
+<meta name="description" content="静かな日曜の朝。霧がかかっているのか、窓の外の景色は絵画のようにぼんやりとした光を含んでいる。">
+<meta property="og:site_name" content="awai">
+<meta property="og:title" content="旅立つことを決めたなら｜ジャーナル｜awai">
+<meta property="og:description" content="静かな日曜の朝。霧がかかっているのか、窓の外の景色は絵画のようにぼんやりとした光を含んでいる。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awai.space/journal/2021-02-28/">
+<meta property="og:image" content="https://awai.space/assets/img/forest-path.jpg">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="journal">
+<header class="top"><div class="in">
+<a class="brand" href="../../"><img src="../../assets/img/mark.svg" alt=""><span>awai</span></a>
+<nav aria-label="メニュー"><a href="../../journal/">ジャーナル</a><a href="../../kissa/">喫茶室あわい</a><a class="pill" href="https://app.notion.com/p/29b3558cc78f808ea2e6dc6cbeda81ef" target="_blank" rel="noopener">ご予約・ご相談</a></nav>
+</div></header>
+<main class="reader-page">
+<h1 class="j-title"><span>旅立つことを決めたなら</span><small>2021年2月28日　デン・ハーグ</small></h1>
+<div class="reader" aria-live="polite">
+<div class="leaf"><p>静かな日曜の朝。<br>霧がかかっているのか、<br>窓の外の景色は<br>絵画のようにぼんやりとした光を含んでいる。</p></div>
+<div class="leaf"><p>夕方、散歩にでかけると、<br>いくつかのサッカーコートのある<br>大きな公園の脇で、<br>ダンスを踊っているカップルがいた。</p></div>
+<div class="leaf"><p>大好きな街、大好きな暮らし。<br>そう思うときが旅立ちのタイミングなのだ。<br>そして旅立つことを決めたとき、<br>街や暮らしはさらに美しく見える。</p></div>
+<div class="leaf"><p>今分かるのは、<br>自由に生きるためには、<br>経済的な自由よりも<br>心の自由が必要だということ。</p></div>
+<div class="leaf"><p>気づけば日の出の時間は<br>随分と早くなっている。<br>これから1ヶ月でまた、<br>どんどんと心地いい季節になっていくだろう。</p></div>
+<div class="leaf"><p>旅立つことを決めた2月の終わり、<br>眼に映る世界が<br>一層輝きを増した。</p></div>
+</div>
+<nav class="turn" aria-label="一節をめくる" hidden>
+<button id="next" type="button">次へ</button>
+<span class="count" id="count"></span>
+<button id="prev" type="button">前へ</button>
+</nav>
+<p class="after"><a href="https://note.com/awaisou/n/nf9b29c99dc72" target="_blank" rel="noopener">全文を読む（note）</a><a href="../">ジャーナルの一覧へ</a></p>
+</main>
+<script>
+{
+const ls=[...document.querySelectorAll('.reader .leaf')],cn=document.getElementById('count');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let i=0,busy=false;
+function show(){ls.forEach((l,k)=>{l.hidden=k!==i});cn.textContent=(i+1)+' ／ '+ls.length;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ls.length-1;
+ document.querySelector('.after').hidden=i!==ls.length-1}
+function go(d){const n=i+d;if(n<0||n>=ls.length||busy)return;
+ if(still.matches){i=n;show();return}
+ busy=true;ls[i].classList.add('fade');setTimeout(()=>{ls[i].classList.remove('fade');i=n;ls[i].classList.add('fade');show();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>ls[i].classList.remove('fade')));busy=false},700)}
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')go(1);if(ev.key==='ArrowRight')go(-1)});
+document.querySelector('.reader').classList.add('js');document.querySelector('.turn').hidden=false;show();
+}
+</script>
+<footer class="foot"><div class="in">
+<div class="col"><a class="brand" href="../../"><img src="../../assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
+<div class="col"><a href="../../#jikan">ご一緒できる時間</a><a href="https://app.notion.com/p/29b3558cc78f808ea2e6dc6cbeda81ef" target="_blank" rel="noopener">はじめての方へ</a><a href="../../midlife/">中年期のゆらぎについて</a></div>
+<div class="col"><a href="../../kissa/">喫茶室あわい</a><a href="../../journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
+<div class="col"><a href="https://app.notion.com/p/29b3558cc78f808ea2e6dc6cbeda81ef" target="_blank" rel="noopener">ご予約・ご相談</a><a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせ</a><a href="../../#tayori">風のたより</a></div>
+</div>
+<p class="small center" style="padding:0 20px 40px">© awai　佐藤 草</p>
+</footer>
+</body>
+</html>
