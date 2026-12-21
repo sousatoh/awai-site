@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=6">
+<link rel="stylesheet" href="{up}assets/style.css?v=7">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -96,18 +96,39 @@ def entry_page(x):
 {READER_JS}"""
     return head(f'{x["title"]}｜ジャーナル｜awai', desc, f'journal/{x["slug"]}/', 2) + body + foot(2)
 
+def year(x):
+    return x["date"][:4]
+
+def chapters(xs):
+    """続けて同じ場所で書かれた日記を、一つの章にまとめる（新しい順のまま）。"""
+    out = []
+    for x in xs:
+        if out and out[-1][0] == x["place"]:
+            out[-1][1].append(x)
+        else:
+            out.append((x["place"], [x]))
+    return out
+
 def index_page(xs):
-    items = "\n".join(
-        f'<li><a href="{e(x["slug"])}/"><span class="t">{e(x["title"])}</span>'
-        f'<span class="w">{e(x["date"])}　{e(x["place"])}</span>'
-        f'<span class="p">{e(x["passages"][0].split(chr(10))[0])}</span></a></li>' for x in xs)
+    secs = []
+    for place, group in chapters(xs):
+        ys = sorted({year(x) for x in group})
+        span = ys[0] if len(ys) == 1 else f"{ys[0]}–{ys[-1]}"
+        items = "\n".join(
+            f'<li><a href="{e(x["slug"])}/"><span class="t">{e(x["title"])}</span>'
+            f'<span class="w">{e(x["date"])}</span>'
+            f'<span class="p">{lines(x.get("feature") or x["passages"][0])}</span></a></li>' for x in group)
+        secs.append(f"""<section class="j-ch">
+<h2 class="j-place">{e(place)}<small>{span}</small></h2>
+<ul class="j-list">
+{items}
+</ul>
+</section>""")
     body = f"""<main>
 <section class="band"><div class="wrap">
 <h1 class="label">ジャーナル</h1>
 <p class="lead">書きためてきた日記のなかから、いくつかを選んで。</p>
-<ul class="j-list">
-{items}
-</ul>
+{chr(10).join(secs)}
 </div></section>
 </main>
 """
