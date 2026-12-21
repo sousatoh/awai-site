@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=8">
+<link rel="stylesheet" href="../../assets/style.css?v=9">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -37,16 +37,19 @@
 <span class="count" id="count"></span>
 <button id="prev" type="button">前へ</button>
 </nav>
-<p class="after"><a href="https://note.com/awaisou/n/ne14e63322e87" target="_blank" rel="noopener">全文を読む（note）</a><a href="../">ジャーナルの一覧へ</a></p>
+<p class="invite" hidden>この日記の続きは、<a href="zenbun/">全文で</a></p>
+<p class="after"><a href="zenbun/">全文を読む</a><a href="../">ジャーナルの一覧へ</a></p>
 </main>
 <script>
 {
 const ls=[...document.querySelectorAll('.reader .leaf')],cn=document.getElementById('count');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-let i=0,busy=false;
+let i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),ls.length-1),busy=false;
+const inv=document.querySelector('.invite');
 function show(){ls.forEach((l,k)=>{l.hidden=k!==i});cn.textContent=(i+1)+' ／ '+ls.length;
  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ls.length-1;
- document.querySelector('.after').hidden=i!==ls.length-1}
+ if(inv)inv.hidden=i!==ls.length-1;
+ history.replaceState(null,'',i?'#'+(i+1):location.pathname)}
 function go(d){const n=i+d;if(n<0||n>=ls.length||busy)return;
  if(still.matches){i=n;show();return}
  busy=true;ls[i].classList.add('fade');setTimeout(()=>{ls[i].classList.remove('fade');i=n;ls[i].classList.add('fade');show();
