@@ -46,8 +46,12 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
 .ocha>div img{grid-row:span 4;width:88px}
 .ocha>div>*:not(img){grid-column:2}
 .ocha h3{font-size:20px;letter-spacing:.16em}
-.ocha h3 small{font-size:12px;color:var(--mute);letter-spacing:.2em;margin-left:1em}
+.ocha h3 small{font-size:12px;color:var(--mute);letter-spacing:.2em;margin-left:1em;display:inline-block}
 .ocha p{font-size:15px;margin-top:6px}
+.ippai{font-size:15px;line-height:2.1;margin:0 0 32px}
+.gun{font-size:17px;font-weight:400;letter-spacing:.2em;margin:64px 0 20px}
+.gun:first-child{margin-top:0}
+.gun small{display:block;font-size:12px;color:var(--mute);letter-spacing:.16em;margin-top:6px}
 .care{list-style:none;padding:0;margin:0;text-align:center;font-size:15px}
 .care li+li{margin-top:10px}
 .wreath{position:relative;max-width:420px;margin:0 auto;aspect-ratio:900/781;display:flex;align-items:center;justify-content:center;padding:0 22%}
@@ -56,16 +60,24 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
 .toi{font-size:clamp(19px,2.4vw,22px);line-height:2.1;text-align:center;letter-spacing:.12em}
 .owari{text-align:center;font-size:14px;color:var(--mute);margin-top:56px}
 details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
+h3+details{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary img{width:44px;height:58px;flex:none;object-fit:contain}
 summary{align-items:center}
 .zu{width:140px;max-height:200px;object-fit:contain;margin:4px auto 8px}
 summary b{font-weight:400;font-size:18px;letter-spacing:.16em}
-summary span{font-size:12px;color:var(--mute);letter-spacing:.2em;flex:1}
+summary span{font-size:12px;color:var(--mute);letter-spacing:.2em;flex:1;white-space:nowrap}
 summary::after{content:"＋";color:var(--mute);font-size:14px}
 details[open] summary::after{content:"－"}
+@media(max-width:480px){
+ .ocha h3 small{display:block;margin:4px 0 0}
+ summary{display:grid;grid-template-columns:44px 1fr auto;gap:0 16px}
+ summary img{grid-row:1/3}
+ summary b{align-self:end}
+ summary span{grid-column:2;grid-row:2;align-self:start}
+ summary::after{grid-column:3;grid-row:1/3}
+}
 dl{margin:0 0 28px;font-size:14px;line-height:2}
 dt{font-size:12px;color:var(--mute);letter-spacing:.24em;margin-top:14px}
 dd{margin:2px 0 0}
@@ -90,6 +102,7 @@ dd ul{margin:0;padding-left:1.1em}
 
 <section class="scr" id="kekka" style="background:var(--bg2)"><div class="band"><div class="narrow">
 <h2 class="label">添えるなら、このお茶を</h2>
+<p class="ippai" id="kekka-ippai" hidden></p>
 <div class="ocha" id="kekka-ocha"></div>
 <h2 class="label" style="margin-top:88px">ひといきのしかた</h2>
 <ul class="care" id="kekka-care"></ul>
@@ -131,14 +144,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 fetch('data.json').then(r=>r.json()).then(d=>{
   const H=Object.fromEntries(d.herbs.map(h=>[h.n,h]));
   $('chips').innerHTML=d.moods.map((m,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${esc(m.t)}</button>`).join('');
-  $('zukan-list').innerHTML=d.herbs.map(h=>`<details><summary><img src="${esc(h.img)}" alt="" loading="lazy"><b>${esc(h.n)}</b><span>${esc(h.k)}</span></summary><img class="zu" src="${esc(h.img)}" alt="${esc(h.n)}の絵" loading="lazy"><dl><dt>香りと味</dt><dd>${esc(h.kaori)}</dd><dt>暮らしの中で</dt><dd>${esc(h.kurashi)}</dd><dt>淹れ方</dt><dd>${esc(h.ire)}</dd><dt>気をつけたいこと</dt><dd><ul>${h.chui.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></dd></dl></details>`).join('');
+  $('zukan-list').innerHTML=d.groups.map((g,i)=>`<h3 class="gun">${esc(g.t)}<small>${esc(g.s)}</small></h3>`+d.herbs.filter(h=>h.g===i).map(h=>`<details><summary><img src="${esc(h.img)}" alt="" loading="lazy"><b>${esc(h.n)}</b><span>${esc(h.k)}</span></summary><img class="zu" src="${esc(h.img)}" alt="${esc(h.n)}の絵" loading="lazy"><dl><dt>香りと味</dt><dd>${esc(h.kaori)}</dd><dt>暮らしの中で</dt><dd>${esc(h.kurashi)}</dd><dt>淹れ方</dt><dd>${esc(h.ire)}</dd><dt>気をつけたいこと</dt><dd><ul>${h.chui.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></dd></dl></details>`).join('')).join('');
   const picked=()=>[...document.querySelectorAll('.chip[aria-pressed=true]')].map(b=>d.moods[+b.dataset.i]);
   $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('hiraku').disabled=!picked().length});
   const top=(ls,n)=>{const s={};ls.forEach(l=>l.forEach((k,i)=>s[k]=(s[k]||0)+3-Math.min(i,2)));return Object.keys(s).sort((a,b)=>s[b]-s[a]).slice(0,n)};
   const today=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
   const load=()=>{try{const r=JSON.parse(localStorage.getItem('hitoiki')||'null');return r&&r.d===today()?r:null}catch(e){return null}};
+  // 一杯のつくり方。基本は多めに、サポートと土地のハーブは少なめに、彩りはひとつまみ
+  const ippai=hs=>hs.length<2?'':hs.map((h,i)=>i===0?`${h.n}を多めに`:h.g===2||h.n==='ゆず'?`${h.n}をひとつまみ`:h.n==='ペパーミント'||h.n==='ジンジャー'?`${h.n}をほんの少し`:`${h.n}を少なめに`).join('、')+'。合わせてティースプーン2杯ほどに熱湯200ml、ふたをして3〜5分。手もとにあるものだけでも。';
   const render=r=>{
-    $('kekka-ocha').innerHTML=r.h.map(n=>H[n]).filter(Boolean).map(h=>`<div><img src="${esc(h.img)}" alt="${esc(h.n)}の絵"><h3>${esc(h.n)}<small>${esc(h.k)}</small></h3><p>${esc(h.kaori)}</p><p class="small">淹れ方　${esc(h.ire)}</p><p class="small">気をつけたいこと　${esc(h.chui[0])}</p></div>`).join('');
+    const hs=r.h.map(n=>H[n]).filter(Boolean),y=ippai(hs);
+    $('kekka-ippai').textContent=y;$('kekka-ippai').hidden=!y;
+    $('kekka-ocha').innerHTML=hs.map(h=>`<div><img src="${esc(h.img)}" alt="${esc(h.n)}の絵"><h3>${esc(h.n)}<small>${esc(h.k)}</small></h3><p>${esc(h.kaori)}</p>${y?'':`<p class="small">淹れ方　${esc(h.ire)}</p>`}<p class="small">気をつけたいこと　${esc(h.chui[0])}</p></div>`).join('');
     $('kekka-care').innerHTML=r.c.map(k=>`<li>${esc(d.care[k]||'')}</li>`).join('');
     $('kekka-toi').textContent=r.q;
   };
@@ -148,7 +165,8 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   $('hiraku').addEventListener('click',()=>{
     const z=load();if(z){render(z);$('mata').hidden=false;show('kekka');return}
     const p=picked();
-    const r={d:today(),h:top(p.map(m=>m.h),2),c:top(p.map(m=>m.c),2),q:p[Math.floor(Math.random()*p.length)].q};
+    const bs=p.flatMap(m=>m.b);
+    const r={d:today(),h:bs[Math.floor(Math.random()*bs.length)],c:top(p.map(m=>m.c),2),q:p[Math.floor(Math.random()*p.length)].q};
     try{localStorage.setItem('hitoiki',JSON.stringify(r))}catch(e){}
     render(r);$('mata').hidden=true;sumi();
     document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('hiraku').disabled=true;
