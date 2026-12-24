@@ -21,7 +21,7 @@
 <body>
 <header class="top"><div class="in">
 <a class="brand" href=""><img src="assets/img/mark.svg" alt=""><span>awai</span></a>
-<nav aria-label="メニュー"><a href="#jikan">ご一緒できる時間</a><a href="kissa/">喫茶室あわい</a><a href="#tayori">風のたより</a><a class="pill" href="annai/#moushikomi">ご予約・ご相談</a></nav>
+<nav aria-label="メニュー"><a href="#jikan">ご一緒できる時間</a><a href="kissa/">喫茶室あわい</a><a href="kyusoku/">嬉野で過ごす時間</a><a href="#tayori">風のたより</a><a class="pill" href="annai/#moushikomi">ご予約・ご相談</a></nav>
 </div></header>
 <main>
 <section class="opening">
@@ -85,6 +85,7 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
 </div></section>
 
 <section class="band">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:88px 72px">
 <a class="door" href="kissa/">
 <div class="arch"><img src="assets/img/window.jpg" alt="喫茶室あわいの窓辺と本棚" loading="lazy"></div>
 <p class="small" style="letter-spacing:.4em;margin-top:8px">佐賀・嬉野</p>
@@ -92,6 +93,14 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
 <p class="center" style="font-size:15px">お茶を飲みに、ふらりと。<br>何もしなくていい場所です。</p>
 <span class="under">扉をあける</span>
 </a>
+<a class="door" href="kyusoku/">
+<div class="arch"><img src="assets/img/ureshino.jpg" alt="緑の山のふもとに田んぼが広がる、嬉野の風景" loading="lazy"></div>
+<p class="small" style="letter-spacing:.4em;margin-top:8px">いのちの休息</p>
+<h2 style="font-size:22px;letter-spacing:.24em;margin-top:-12px">嬉野で過ごす時間</h2>
+<p class="center" style="font-size:15px">湯とお茶の町で、ゆっくりと。<br>節目のときや、休みたいときに。</p>
+<span class="under">おすすめを見る</span>
+</a>
+</div>
 </section>
 
 <section class="band" style="border-top:1px solid #E6E1D8"><div class="wrap">
@@ -99,7 +108,6 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
 <div class="four">
 <div><h3>言葉で</h3><p>noteのエッセイ<a href="https://note.com/awaisou/m/m25035b6de1df" target="_blank" rel="noopener">「うすらい」</a>と、メンバーシップ<a href="https://note.com/awaisou/membership" target="_blank" rel="noopener">「あわいのおと」</a>。</p></div>
 <div><h3>お茶で</h3><p>季節のブレンドに、お手紙と問いを添えた季節便。2027年の春から。</p></div>
-<div><h3>嬉野で</h3><p>湯とお茶の町で、ゆっくりと。<a href="kyusoku/">嬉野で過ごす時間のおすすめ</a>。</p></div>
 <div><h3>仲間と</h3><p>DANRO ALCHEMY。人生のなかばのゆらぎを、ともに味わう場。</p></div>
 </div>
 </div></section>
@@ -131,7 +139,7 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
 <footer class="foot"><div class="in">
 <div class="col"><a class="brand" href=""><img src="assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
 <div class="col"><a href="#jikan">ご一緒できる時間</a><a href="annai/">はじめての方へ</a><a href="midlife/">中年期のゆらぎについて</a></div>
-<div class="col"><a href="kissa/">喫茶室あわい</a><a href="journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
+<div class="col"><a href="kissa/">喫茶室あわい</a><a href="kyusoku/">嬉野で過ごす時間</a><a href="journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
 <div class="col"><a href="annai/">ご予約・ご相談</a><a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせ</a><a href="#tayori">風のたより</a></div>
 </div>
 <p class="small center" style="padding:0 20px 40px">© awai　佐藤 草</p>
