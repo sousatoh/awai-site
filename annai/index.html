@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=12">
+<link rel="stylesheet" href="../assets/style.css?v=13">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -53,6 +53,15 @@
 <p class="small" style="margin-top:24px">はじめての方は、こちらのフォームからどうぞ。いただいた内容をもとに、ご案内のメールをお送りします。2回目以降の方は、メールで直接ご連絡ください。</p>
 <p class="small" style="margin-top:12px">「いのちのひびき」の声びらき（2027年1月11日）は、<a href="https://forms.gle/8KzQS5REUJPcgJcM8" target="_blank" rel="noopener">専用のフォーム</a>からどうぞ。</p>
 <p class="small" style="margin-top:12px">ご質問やご相談は、<a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせフォーム</a>からお気軽にどうぞ。</p>
+<button class="fumi" type="button" aria-haspopup="dialog" onclick="document.getElementById('fumi').showModal()"><svg viewBox="0 0 44 32" aria-hidden="true"><rect x="1" y="1" width="42" height="30" rx="1.5"/><path d="M1.5 2 22 18 42.5 2"/></svg><span>これまでご一緒した方へ</span></button>
+<dialog class="fumi-naka" id="fumi" aria-labelledby="fumi-dai" onclick="if(event.target===this)this.close()">
+<h2 id="fumi-dai">これまでご一緒した方へ</h2>
+<p>お元気でお過ごしですか。</p>
+<p>またセッションを、と思われたときも、<br>いまの自分に合うかどうか迷うときも、<br>まずはメールで、<br>お気軽にご連絡ください。</p>
+<p>近況を聞かせていただくだけでも、<br>うれしいです。</p>
+<p><a href="mailto:info@awai.space">info@awai.space</a></p>
+<button type="button" onclick="this.closest('dialog').close()">とじる</button>
+</dialog>
 </div></section>
 </main>
 <footer class="foot"><div class="in">
