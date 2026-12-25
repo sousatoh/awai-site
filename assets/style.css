@@ -250,6 +250,10 @@ h1,h2,h3{font-weight:400;margin:0}
 .j-list .p,.j-list .t,.j-list .w{white-space:nowrap}
 .j-list a{height:auto;min-height:400px}
 @media (max-width:600px){.j-list a{height:auto;min-height:340px}}
+/* Safariは縦書きの枠の幅を一行ぶんに見積もり、隣の線と重なる。節の行数（--gyo）から幅を決めておく
+   幅 = 節（字の大きさ×行間2.4×行数）＋題と日付（24px×2.2）＋左右の余白48px＋線2px */
+.j-list li{--ji:19px;flex:none;width:calc(var(--ji)*2.4*var(--gyo,1) + 103px)}
+@media (max-width:600px){.j-list li{--ji:17px}}
 
 /* これまでご一緒した方へ（封筒をひらく） */
 .fumi{display:inline-flex;flex-direction:column;align-items:center;gap:14px;margin-top:72px;padding:12px 20px;background:none;border:0;color:var(--ink);font:inherit;font-size:13px;letter-spacing:.2em;cursor:pointer}

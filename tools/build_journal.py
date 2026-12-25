@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=14">
+<link rel="stylesheet" href="{up}assets/style.css?v=15">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
@@ -171,7 +171,8 @@ def index_page(xs):
         ys = sorted({year(x) for x in group})
         span = ys[0] if len(ys) == 1 else f"{ys[0]}–{ys[-1]}"
         items = "\n".join(
-            f'<li><a href="{e(x["slug"])}/"><span class="p">{lines(x.get("feature") or x["passages"][0])}</span>'
+            f'<li style="--gyo:{(x.get("feature") or x["passages"][0]).strip().count(chr(10)) + 1}">'
+            f'<a href="{e(x["slug"])}/"><span class="p">{lines(x.get("feature") or x["passages"][0])}</span>'
             f'<span class="t">{e(x["title"])}</span>'
             f'<span class="w">{e(x["date"])}</span></a></li>' for x in group)
         secs.append(f"""<section class="j-ch">
