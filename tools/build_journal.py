@@ -30,7 +30,7 @@ def head(title, desc, url, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v=13">
+<link rel="stylesheet" href="{up}assets/style.css?v=14">
 </head>
 <body class="journal">
 <header class="top"><div class="in">
