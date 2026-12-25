@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今年ご一緒したみなさまへ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:site_name" content="awai">
+<meta property="og:title" content="今年ご一緒したみなさまへ">
+<meta property="og:description" content="一年の終わりに、お手紙をお届けします。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awai.space/tegami/2026-fuyu/">
+<meta property="og:image" content="https://awai.space/tegami/2026-fuyu/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F7F5F0;--bg2:#EFEBE4;--ink:#3F3B37;--mute:#736C65;--line:#DCD5CA;--ring1:#C99272;--ring2:#A9BCC8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2.2 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.06em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p,h1,figure{margin:0;font-weight:400}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;letter-spacing:.2em;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ring1);outline-offset:6px}
+
+/* 封筒 */
+.futo{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:linear-gradient(var(--bg),var(--bg2));transition:opacity 1.2s ease}
+.futo button{display:flex;flex-direction:column;align-items:center;gap:40px;padding:12px;font-size:14px}
+.futo h1{font-size:18px;letter-spacing:.24em;line-height:2}
+.e{position:relative;width:min(300px,74vw);aspect-ratio:3/2;margin-top:70px}
+.e>*{position:absolute}
+.e .ura{inset:0;background:#EAE3D8;border-radius:3px}
+.e .kami{inset:8% 6% 6%;background:#FFFDF9;box-shadow:0 1px 5px rgba(63,59,55,.12);transition:transform 1.5s ease .7s}
+.e .mae,.e .futa{inset:0;width:100%;height:100%;overflow:visible}
+.e .mae{filter:drop-shadow(0 8px 16px rgba(63,59,55,.09))}
+.e svg path{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.e .futa{transform-origin:top;transition:transform .9s ease}
+.e .in{left:50%;top:56%;width:44px;transform:translate(-50%,-50%);transition:opacity .4s ease}
+.ake .futa{transform:scaleY(-.9);z-index:0}
+.ake .kami{transform:translateY(-42%);z-index:1}
+.ake .mae{z-index:2}
+.ake .in{opacity:0}
+.futo.kie{opacity:0}
+
+/* 花の輪（グリーティングカード） */
+.hana{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(var(--bg),var(--bg2));transition:opacity 1.2s ease}
+.hana.kie{opacity:0}
+.wa{--s:min(100vw,82vh);--s:min(100vw,82svh);position:relative;width:var(--s);height:var(--s);margin-bottom:7vh}
+.wa span{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--k)) translateY(calc(var(--s)*-.225)) rotate(24deg)}
+.wa span img{position:absolute;max-width:none;left:calc(var(--s)*-.1);bottom:0;width:calc(var(--s)*.2);height:calc(var(--s)*.27);object-fit:contain;object-position:bottom;transform-origin:50% 100%;opacity:0}
+.saku .wa span img{animation:saku 2.6s cubic-bezier(.2,.7,.2,1) var(--d) forwards,yure 7s ease-in-out calc(var(--d) + 2.6s) infinite alternate}
+@keyframes saku{from{opacity:0;transform:scale(.15) rotate(-38deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes yure{to{transform:rotate(5deg)}}
+.wa p{position:absolute;left:50%;top:50%;translate:-50% -50%;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:clamp(16px,calc(var(--s)*.036),24px);line-height:2.1;letter-spacing:.2em;opacity:0}
+.saku .wa p{animation:arawa 2.6s ease 3.6s forwards}
+.hana button{position:absolute;bottom:max(6vh,28px);left:50%;translate:-50% 0;min-height:44px;padding:0 24px;font-size:14px;color:var(--mute);opacity:0}
+.saku button{animation:arawa 1.6s ease 6s forwards}
+@keyframes arawa{to{opacity:1}}
+.yuki{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(169,188,200,.7);animation:furu linear infinite}
+@keyframes furu{to{transform:translate(40px,106vh)}}
+
+/* 手紙 */
+.tegami{padding:12vh 20px 0}
+.fushi{min-height:88vh;display:grid;place-items:center}
+.fushi p{writing-mode:vertical-rl;text-orientation:upright;font-size:19px;line-height:2.6;letter-spacing:.16em;white-space:nowrap}
+.mado{display:grid;place-items:center;padding:6vh 0}
+.mado img{width:min(300px,76vw);aspect-ratio:3/4;object-fit:cover;border-radius:150px 150px 2px 2px}
+.na{font-size:15px;color:var(--mute)}
+.js .fushi p,.js .mado img,.js .kisetsu>*,.js .toi p{opacity:0;transition:opacity 2.4s ease}
+.js .kisetsu>p{transition-delay:.8s}
+.js .mieru p,.js .mieru img{opacity:1}
+
+.dai{text-align:center;font-size:13px;letter-spacing:.4em;color:var(--mute);padding-top:8vh}
+.dai::before{content:"";display:block;width:1px;height:64px;margin:0 auto 28px;background:linear-gradient(transparent,var(--ring1))}
+.kisetsu{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:72px;max-width:900px;margin:0 auto;padding:9vh 0}
+.kisetsu:nth-of-type(even){flex-direction:row}
+.kisetsu img{width:min(440px,50vw);aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.kisetsu p{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:18px;line-height:2.5;letter-spacing:.16em}
+.michi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;margin:-12vh 0 12vh;font-size:14px;letter-spacing:.14em}
+.michi a{color:var(--ink);text-underline-offset:.45em;text-decoration-thickness:1px;text-decoration-color:var(--ring1);padding:8px 0}
+.michi a:hover{color:#9A6E52}
+.toi{position:relative;min-height:110vh;display:grid;place-items:center}
+.toi .rings{position:absolute;width:min(480px,118vw);height:min(480px,118vw);left:50%;top:50%;translate:-50% -50%;opacity:.55}
+.toi p{position:relative;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:22px;line-height:2.6;letter-spacing:.18em}
+
+/* ひと呼吸 */
+.owari{display:flex;flex-direction:column;align-items:center;gap:56px;padding:10vh 0 72px;font-size:14px;color:var(--mute)}
+.rings{position:relative;width:180px;height:180px}
+.rings b,.rings i{position:absolute;inset:0;border-radius:50%;animation:14s cubic-bezier(.45,0,.55,1) infinite}
+.rings b{background:radial-gradient(circle at 42% 40%,rgba(201,146,114,.42),rgba(201,146,114,.2) 38%,rgba(169,188,200,.26) 60%,rgba(169,188,200,0) 71%);animation-name:orb}
+.rings i{border:1px solid var(--ring1);opacity:0;animation-name:ripple}
+.rings i+i{border-color:var(--ring2);animation-delay:.9s}
+@keyframes orb{0%,100%{transform:scale(.46);opacity:.6}36%,46%{transform:scale(.84);opacity:1}}
+@keyframes ripple{0%{transform:scale(.46);opacity:0}36%{transform:scale(.8);opacity:.5}46%{transform:scale(.84);opacity:.45}78%,100%{transform:scale(1.04);opacity:0}}
+.owari button{min-height:44px;padding:0 20px}
+[hidden]{display:none!important}
+@media (max-width:600px){.toi{overflow:clip}.toi p{font-size:19px}.kisetsu,.kisetsu:nth-of-type(even){flex-direction:column;gap:48px}.kisetsu img{width:100%;max-width:440px}.kisetsu p,.fushi p{font-size:17px}.na{font-size:14px!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rings b{transform:scale(.8)}.wa span img,.wa p,.hana button{opacity:1}.yuki{display:none}}
+</style>
+</head>
+<body>
+<section class="futo" id="futo" hidden>
+<button type="button" id="hiraku">
+<span class="e" aria-hidden="true">
+<span class="ura"></span><span class="kami"></span>
+<svg class="mae" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0 150 112 300 0V197a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" fill="#FBF9F5"/></svg>
+<svg class="futa" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0H300L150 116Z" fill="#F4EFE7"/></svg>
+<img class="in" src="../../assets/img/mark.svg" alt="">
+</span>
+<h1>今年ご一緒した<br>みなさまへ</h1>
+<span style="color:var(--mute)">ひらく</span>
+</button>
+</section>
+
+<section class="hana" id="hana" hidden>
+<div class="wa"><span style="--k:-10deg;--d:0.30s"><img src="hana/rose.webp" alt=""></span><span style="--k:20deg;--d:0.58s"><img src="hana/chamomile.webp" alt=""></span><span style="--k:50deg;--d:0.86s"><img src="hana/lemonbalm.webp" alt=""></span><span style="--k:80deg;--d:1.14s"><img src="hana/lavender.webp" alt=""></span><span style="--k:110deg;--d:1.42s"><img src="hana/elderflower.webp" alt=""></span><span style="--k:140deg;--d:1.70s"><img src="hana/linden.webp" alt=""></span><span style="--k:170deg;--d:1.98s"><img src="hana/mallow.webp" alt=""></span><span style="--k:200deg;--d:2.26s"><img src="hana/yomogi.webp" alt=""></span><span style="--k:230deg;--d:2.54s"><img src="hana/orangeflower.webp" alt=""></span><span style="--k:260deg;--d:2.82s"><img src="hana/peppermint.webp" alt=""></span><span style="--k:290deg;--d:3.10s"><img src="hana/kuromoji.webp" alt=""></span><span style="--k:320deg;--d:3.38s"><img src="hana/verbena.webp" alt=""></span><p>今年も一年、<br>ありがとう<br>ございました。</p></div>
+<button type="button" id="yomu">手紙を読む</button>
+</section>
+
+<main class="tegami" id="tegami" tabindex="-1" style="outline:0">
+<section class="fushi"><p>今年も、残すところ<br>あとわずかとなりました。<br>いかがお過ごしですか。</p></section>
+<section class="fushi"><p>言葉になったことも、<br>言葉にならなかったことも。<br>黙っていた時間も。</p></section>
+<section class="fushi"><p>ご一緒できたことが、<br>わたしにとっても<br>贈りものでした。</p></section>
+<h2 class="dai" style="margin:0;font-weight:400">わたしの一年</h2>
+<div>
+<section class="kisetsu"><img src="fuyu.jpg" alt="つくりかけの棚と、作業をする人の後ろ姿"><p>冬。<br>パートナーと棚を組み、<br>小さな喫茶室の<br>支度をしました。</p></section>
+<section class="kisetsu"><img src="haru.jpg" alt="喫茶室あわいの木の扉"><p>春。<br>喫茶室あわいの扉をひらき、<br>自分も人生のなかばに<br>いるのだと気づきました。</p></section>
+<section class="kisetsu"><img src="natsu.jpg" alt="緑の田んぼを前に、ハンドパンを奏でる草"><p>夏。<br>冬に蒔いたハーブが咲き、<br>摘んだばかりの花で<br>お茶をいれました。</p></section>
+<section class="kisetsu"><img src="aki.jpg" alt="光のなかの小さな急須"><p>秋。<br>ひとり台湾へ。<br>お茶ばかり飲んでいた<br>二週間でした。</p></section>
+</div>
+<section class="fushi"><p>自分もゆらぎながら、<br>大切にしたいものが<br>少しずつ見えてきた<br>一年でした。</p></section>
+<h2 class="dai" style="margin:0;font-weight:400">これからのこと</h2>
+<section class="fushi"><p>来年からは、<br>ここ嬉野でも、<br>セッションの時間を<br>はじめていきます。</p></section>
+<figure class="mado"><img src="../../assets/img/ureshino.jpg" alt="嬉野の山と田んぼ"></figure>
+<section class="fushi"><p>セッションでなくても、<br>お茶を飲みに、<br>どうぞ気軽に<br>いらしてください。</p></section>
+<div class="michi"><a href="https://awai.space/kyusoku/" target="_blank" rel="noopener">嬉野で過ごす時間</a><a href="https://awai.space/kissa/" target="_blank" rel="noopener">喫茶室あわい</a></div>
+<section class="fushi"><p>あわいのサイトも、<br>大切にしたいものを<br>大切にできる場所へと、<br>少しずつ育てています。</p></section>
+<figure class="mado"><img src="../../assets/img/window.jpg" alt="窓辺のあかりと本棚"></figure>
+<section class="fushi"><p>これまでに書いた日記も、<br>ひとつずつ移しています。<br>ひと息つきたくなったら、<br>ふらりと訪れてください。</p></section>
+<div class="michi"><a href="https://awai.space/" target="_blank" rel="noopener">awai.space</a><a href="https://awai.space/journal/" target="_blank" rel="noopener">ジャーナル</a></div>
+<h2 class="dai" style="margin:0;font-weight:400">ひとつの問い</h2>
+<section class="toi"><div class="rings" aria-hidden="true"><b></b><i></i><i></i></div><p>この一年で、<br>もう一度味わいたいのは、<br>どんなひとときだろう。</p></section>
+<section class="fushi"><p>新しい年も、<br>それぞれのいのちが<br>のびやかでありますように。</p></section>
+<section class="fushi"><p class="na">二〇二六年　十二月<br>嬉野にて　佐藤 草</p></section>
+<div class="owari"><button type="button" id="tojiru" hidden>手紙をとじる</button></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),futo=$('futo'),tegami=$('tegami'),e=futo.querySelector('.e');
+const quick=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let busy=false;
+document.documentElement.classList.add('js');
+futo.hidden=false;tegami.hidden=true;$('tojiru').hidden=false;
+const io=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting)x.target.classList.add('mieru')}),{threshold:.3});
+document.querySelectorAll('.fushi,.mado,.kisetsu,.toi').forEach(s=>io.observe(s));
+const hana=$('hana');
+if(!quick)for(let i=0;i<18;i++){
+  const y=document.createElement('i'),r=3+Math.random()*5;y.className='yuki';
+  y.style.cssText=`left:${Math.random()*100}%;width:${r}px;height:${r}px;opacity:${.4+Math.random()*.5};animation-duration:${14+Math.random()*12}s;animation-delay:-${Math.random()*26}s`;
+  hana.prepend(y);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,quick?0:ms));
+$('hiraku').addEventListener('click',async()=>{
+  if(busy)return;busy=true;
+  e.classList.add('ake');await wait(2300);
+  futo.classList.add('kie');await wait(1100);
+  futo.hidden=true;hana.classList.remove('kie');hana.hidden=false;hana.classList.add('saku');busy=false;
+  $('yomu').focus({preventScroll:true});
+});
+$('yomu').addEventListener('click',async()=>{
+  if(busy)return;busy=true;
+  hana.classList.add('kie');await wait(1200);
+  hana.hidden=true;hana.classList.remove('saku');tegami.hidden=false;scrollTo(0,0);tegami.focus({preventScroll:true});busy=false;
+});
+$('tojiru').addEventListener('click',()=>{
+  tegami.hidden=true;futo.hidden=false;e.classList.remove('ake');futo.classList.remove('kie');
+  document.querySelectorAll('.mieru').forEach(s=>s.classList.remove('mieru'));
+  scrollTo(0,0);$('hiraku').focus({preventScroll:true});
+});
+}
+</script>
+</body>
+</html>
