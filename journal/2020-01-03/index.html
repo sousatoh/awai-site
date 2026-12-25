@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何でもない、特別な日｜ジャーナル｜awai</title>
+<meta name="description" content="客の一人が口笛を吹き始めた。「ごきげん」が店内に広がって、心地いい。">
+<meta property="og:site_name" content="awai">
+<meta property="og:title" content="何でもない、特別な日｜ジャーナル｜awai">
+<meta property="og:description" content="客の一人が口笛を吹き始めた。「ごきげん」が店内に広がって、心地いい。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awai.space/journal/2020-01-03/">
+<meta property="og:image" content="https://awai.space/assets/img/forest-path.jpg">
+<link rel="icon" href="../../assets/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css?v=14">
+</head>
+<body class="journal">
+<header class="top"><div class="in">
+<a class="brand" href="../../"><img src="../../assets/img/mark.svg" alt=""><span>awai</span></a>
+<nav aria-label="メニュー"><a href="../../journal/">ジャーナル</a><a href="../../kissa/">喫茶室あわい</a><a class="pill" href="../../annai/#moushikomi">ご予約・ご相談</a></nav>
+</div></header>
+<main class="reader-page">
+<h1 class="j-title"><span>何でもない、特別な日</span><small>2020年1月3日　デン・ハーグ</small></h1>
+<div class="reader" aria-live="polite">
+<div class="leaf"><p>客の一人が口笛を吹き始めた。<br>「ごきげん」が店内に広がって、心地いい。</p></div>
+<div class="leaf"><p>「今日は何をしていたの？」と話しかけると<br>犬は遠くを見た。</p></div>
+<div class="leaf"><p>視線を送ると私に気づき、<br>手を振ってくるので手を振り返す。</p></div>
+<div class="leaf"><p>これがオランダの日常。<br>何でもない、特別な日。</p></div>
+</div>
+<nav class="turn" aria-label="一節をめくる" hidden>
+<button id="next" type="button">次へ</button>
+<span class="count" id="count"></span>
+<button id="prev" type="button">前へ</button>
+</nav>
+<p class="invite" hidden>この日記の続きは、<a href="zenbun/">全文で</a></p>
+<p class="after"><a href="zenbun/">全文を読む</a><a href="../">ジャーナルの一覧へ</a></p>
+</main>
+<script>
+{
+const ls=[...document.querySelectorAll('.reader .leaf')],cn=document.getElementById('count');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),ls.length-1),busy=false;
+const inv=document.querySelector('.invite');
+function show(){ls.forEach((l,k)=>{l.hidden=k!==i});cn.textContent=(i+1)+' ／ '+ls.length;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===ls.length-1;
+ if(inv)inv.hidden=i!==ls.length-1;
+ history.replaceState(null,'',i?'#'+(i+1):location.pathname)}
+function go(d){const n=i+d;if(n<0||n>=ls.length||busy)return;
+ if(still.matches){i=n;show();return}
+ busy=true;ls[i].classList.add('fade');setTimeout(()=>{ls[i].classList.remove('fade');i=n;ls[i].classList.add('fade');show();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>ls[i].classList.remove('fade')));busy=false},700)}
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')go(1);if(ev.key==='ArrowRight')go(-1)});
+document.querySelector('.reader').classList.add('js');document.querySelector('.turn').hidden=false;show();
+}
+</script>
+<footer class="foot"><div class="in">
+<div class="col"><a class="brand" href="../../"><img src="../../assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
+<div class="col"><a href="../../shinkokyu/">いのちの深呼吸</a><a href="../../himotoki/">いのちのひもとき</a><a href="../../hibiki/">いのちのひびき</a><a href="../../annai/">ご案内とよくあるご質問</a><a href="../../midlife/">中年期のゆらぎについて</a></div>
+<div class="col"><a href="../../kissa/">喫茶室あわい</a><a href="../../kyusoku/">嬉野で過ごす時間</a><a href="../../journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
+<div class="col"><a href="../../annai/#moushikomi">ご予約・ご相談</a><a href="https://forms.gle/h7jekD1sV5SeUE8k9" target="_blank" rel="noopener">お問い合わせ</a><a href="../../#tayori">風のたより</a></div>
+</div>
+<p class="small center" style="padding:0 20px 40px"><a href="../../hyouki/" style="color:inherit">特定商取引法に基づく表記</a><br>© awai　佐藤 草</p>
+</footer>
+</body>
+</html>

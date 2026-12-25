@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -50,8 +50,14 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
  const n=new Date(),day=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
  // 一日ごとに一節。続きの節が並ばないよう、決まった順に混ぜてからめぐる
  const h=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
- const order=ks.map((k,i)=>i).sort((a,b)=>h(ks[a].t)-h(ks[b].t));
- const k=ks[order[day%ks.length]];
+ // ちょうど今ごろに書かれた日記から選ぶ。前後15日から始めて、節が少ないときは広げる
+ const doy=(m,d)=>Math.floor((Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5),today=doy(n.getMonth()+1,n.getDate());
+ const away=k=>{const [,m,d]=k.slug.split('-').map(Number),x=Math.abs(doy(m,d)-today);return Math.min(x,365-x)};
+ let near=[];
+ for(let w=15;near.length<Math.min(w>45?12:30,ks.length)&&w<=195;w+=15)near=ks.filter(k=>away(k)<=w);
+ if(!near.length)near=ks;
+ near.sort((a,b)=>h(a.t)-h(b.t));
+ const k=near[day%near.length];
  const kt=document.getElementById('kt');
  k.t.split('\n').forEach((l,i)=>{if(i)kt.append(document.createElement('br'));kt.append(l)});
  const kw=document.getElementById('kw'),tt=document.createElement('span');tt.className='kti';tt.textContent=k.title;kw.append(tt,k.date+'　'+k.place);kw.href='journal/'+k.slug+'/'+(k.n>1?'#'+k.n:'');
