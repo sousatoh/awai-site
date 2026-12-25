@@ -50,11 +50,11 @@ fetch('journal/kotoba.json').then(r=>r.json()).then(ks=>{
  const n=new Date(),day=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
  // 一日ごとに一節。続きの節が並ばないよう、決まった順に混ぜてからめぐる
  const h=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
- // いまの季節に書かれた日記から選ぶ。前後45日で節が足りないときは、少しずつ広げる
+ // ちょうど今ごろに書かれた日記から選ぶ。前後15日から始めて、節が少ないときは広げる
  const doy=(m,d)=>Math.floor((Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5),today=doy(n.getMonth()+1,n.getDate());
  const away=k=>{const [,m,d]=k.slug.split('-').map(Number),x=Math.abs(doy(m,d)-today);return Math.min(x,365-x)};
  let near=[];
- for(let w=45;near.length<Math.min(12,ks.length)&&w<=195;w+=15)near=ks.filter(k=>away(k)<=w);
+ for(let w=15;near.length<Math.min(w>45?12:30,ks.length)&&w<=195;w+=15)near=ks.filter(k=>away(k)<=w);
  if(!near.length)near=ks;
  near.sort((a,b)=>h(a.t)-h(b.t));
  const k=near[day%near.length];
