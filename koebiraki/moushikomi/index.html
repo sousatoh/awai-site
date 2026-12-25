@@ -37,7 +37,7 @@
 .ayamari:empty{display:none}
 .okuru{text-align:center}
 .okuru .btn{min-width:220px;height:54px;justify-content:center;font-size:15px}
-.uketori{text-align:center;padding:clamp(72px,12vw,130px) 24px}
+.uketori{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);text-align:center;padding:clamp(72px,12vw,130px) 24px}
 .uketori .rings{margin:0 auto 56px;width:170px;height:170px}
 .uketori h2{font-size:22px;letter-spacing:.18em;line-height:2;margin-bottom:36px}
 .uketori h2:focus{outline:0}
@@ -48,7 +48,9 @@
 [hidden]{display:none!important}
 .wana{position:absolute;left:-9999px}
 .todokazu{margin:0 0 28px}
-.okuru .btn:disabled{opacity:.55;cursor:default}
+#uketotta{animation:arawareru 1.2s ease both}
+@keyframes arawareru{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#uketotta{animation:none}}
 </style>
 </head>
 <body>
@@ -81,11 +83,14 @@
 </div>
 <section class="uketori" id="todoita" hidden>
 <div class="rings" aria-hidden="true"><b></b><i></i><i></i></div>
-<h2 tabindex="-1" id="orei">お申し込みを、<br>受けとりました。</h2>
+<div role="status"><h2 tabindex="-1" id="orei"></h2>
+<p id="matsu">このまま、ひと呼吸<br>お待ちください。</p></div>
+<div id="uketotta" hidden>
 <p>お振込先と当日のご案内を、<br><span class="ate" id="ate"></span><br>へお送りします。</p>
 <p class="small">セッションを継続中の方は、お振込はいりません。</p>
 <p>当日は、あたたかいお茶を<br>一杯ご用意ください。<br>画面オフでも大丈夫です。</p>
 <p>ご一緒できることを楽しみにしています。</p>
+</div>
 </section>
 </main>
 <footer class="foot"><div class="in">
@@ -110,24 +115,41 @@ const tashikameru=i=>{const m=miru[i]($(i).value);$('e-'+i).textContent=m;$(i).s
 for(const i in miru)$(i).addEventListener('input',()=>{if($('e-'+i).textContent)tashikameru(i)});
 // 送り直しても二重に書きとめられないよう、このページをひらいている間は同じ番号を使う
 const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+// 受け取り口は、しばらく使われないと動きだしに時間がかかる。書きはじめる前に、空の知らせで起こしておく（何も記録されない）
+let okoshita=0;
+const okosu=()=>{if(Date.now()-okoshita<120000)return;okoshita=Date.now();fetch(TODOKESAKI,{method:'POST',body:new URLSearchParams()}).catch(()=>{})};
+okosu();f.addEventListener('focusin',okosu);
+
+const matsu=ms=>new Promise(r=>setTimeout(r,ms));
+let okuruchu=false,basho=0;
 f.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(btn.disabled)return;
+  if(okuruchu)return;
   const ng=Object.keys(miru).filter(i=>!tashikameru(i));
   if(ng.length){$(ng[0]).focus();return}
-  btn.disabled=true;btn.textContent='お送りしています';$('todokazu').hidden=true;
+  okuruchu=true;$('todokazu').hidden=true;
   const d=new URLSearchParams(new FormData(f));d.set('kai',KAI);d.set('id',id);
-  let ok=false;
-  try{
-    const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);
-    const k=await fetch(TODOKESAKI,{method:'POST',body:d,signal:c.signal});
-    ok=(await k.json()).ok===true;clearTimeout(t);
-  }catch(_){}
-  btn.disabled=false;btn.textContent='申し込む';
-  if(!ok){$('todokazu').hidden=false;return}
-  $('ate').textContent=$('meru').value.trim();
-  f.reset();$('kaku').hidden=true;$('todoita').hidden=false;
+  // 届くのを待たずに、すぐ画面を変える。「受けとりました」と出すのは、届いたと確かめてから
+  basho=scrollY;
+  $('orei').innerHTML='お申し込みを、<br>お送りしています。';
+  $('matsu').hidden=false;$('uketotta').hidden=true;
+  $('kaku').hidden=true;$('todoita').hidden=false;
   scrollTo({top:0,behavior:'instant'});$('orei').focus({preventScroll:true});
+  let ok=false;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);
+  try{
+    // keepalive：待たずにページを閉じても、送信は続く
+    const [k]=await Promise.all([fetch(TODOKESAKI,{method:'POST',body:d,signal:c.signal,keepalive:true}),matsu(1200)]);
+    ok=(await k.json()).ok===true;
+  }catch(_){}
+  clearTimeout(t);okuruchu=false;
+  if(!ok){
+    $('todoita').hidden=true;$('kaku').hidden=false;$('todokazu').hidden=false;
+    scrollTo({top:basho,behavior:'instant'});btn.focus({preventScroll:true});return;
+  }
+  $('ate').textContent=$('meru').value.trim();
+  $('orei').innerHTML='お申し込みを、<br>受けとりました。';
+  $('matsu').hidden=true;$('uketotta').hidden=false;f.reset();
 });
 }
 </script>
