@@ -1,0 +1,43 @@
+/* お申し込みとお問い合わせのページ。声びらきの申し込みページと同じ見た目 */
+.hero.solo{min-height:min(58vh,520px)}
+.itsu{text-align:center}
+.itsu .hi{font-size:20px;letter-spacing:.14em}
+.itsu p+p{margin-top:20px}
+.kinyu{margin-top:8px}
+.ran{border:0;margin:0 0 56px;padding:0}
+.ran label.na,.ran legend{display:block;padding:0;font-size:15px;letter-spacing:.14em}
+.ran .nin{margin-left:1em;font-size:13px;letter-spacing:.1em;color:var(--mute)}
+.ran input[type=text],.ran input[type=email],.ran textarea{display:block;width:100%;margin-top:8px;padding:10px 2px;font:inherit;font-size:17px;letter-spacing:.06em;color:var(--ink);background:none;border:0;border-bottom:1px solid #A79E92;border-radius:0;transition:border-color .4s ease}
+.ran textarea{min-height:5.2em;line-height:2;resize:vertical;field-sizing:content}
+.ran input:focus,.ran textarea:focus{outline:0;border-color:var(--ring1);box-shadow:0 1px 0 var(--ring1)}
+.ran [aria-invalid=true]{border-color:var(--warm)}
+.erabu{display:flex;flex-wrap:wrap;gap:0 40px;margin-top:10px}
+.erabu label{display:flex;align-items:center;gap:14px;min-height:48px;font-size:16px;cursor:pointer}
+.erabu input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1px solid #A79E92;border-radius:50%;cursor:pointer}
+.erabu input:checked{border-color:var(--ring1);background:radial-gradient(circle,var(--ring1) 0 5px,transparent 5.6px)}
+.ayamari{margin-top:10px;font-size:14px;line-height:1.9;color:var(--warm)}
+.ayamari:empty{display:none}
+.okuru{text-align:center}
+.okuru .btn{min-width:220px;height:54px;justify-content:center;font-size:15px}
+.uketori{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);text-align:center;padding:clamp(72px,12vw,130px) 24px}
+.uketori .rings{margin:0 auto 56px;width:170px;height:170px}
+.uketori h2{font-size:22px;letter-spacing:.18em;line-height:2;margin-bottom:36px}
+.uketori h2:focus{outline:0}
+.uketori p+p{margin-top:1.8em}
+.uketori .ate{overflow-wrap:anywhere}
+.small,.quiet p,.uketori p,.ayamari{text-wrap:balance;word-break:auto-phrase}
+.ran .nin{white-space:nowrap}
+[hidden]{display:none!important}
+.wana{position:absolute;left:-9999px}
+.todokazu{margin:0 0 28px}
+#uketotta{animation:arawareru 1.2s ease both}
+@keyframes arawareru{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#uketotta{animation:none}}
+.ran .small+textarea,.ran .small+input{margin-top:4px}
+.ran input[inputmode=numeric]{max-width:11em}
+.erabu.tate-narabi{flex-direction:column}
+.erabu input[type=checkbox]{border-radius:3px}
+.erabu input[type=checkbox]:checked{border-color:var(--ring1);background:linear-gradient(var(--ring1),var(--ring1)) center/10px 10px no-repeat}
+.erabu input:focus-visible{outline:2px solid var(--ring1);outline-offset:3px}
+.kugiri{margin:88px 0 40px;text-align:center;font-size:17px;letter-spacing:.16em}
+.kugiri+.small{margin:-20px 0 44px;text-align:center}
