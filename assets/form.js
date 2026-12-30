@@ -1,6 +1,6 @@
 {
 // 届け先：草さんのGoogleスプレッドシートにつないだ受け取り口（お申し込み・お問い合わせ共通）
-const TODOKESAKI='@@URL@@';
+const TODOKESAKI='https://script.google.com/macros/s/AKfycbz7lziden9wU7AT8a7vAFuru658h9ShTc-_W_Htq-0wEneaiQcufO1J3r0ccSLQuT9f/exec';
 const $=i=>document.getElementById(i),f=$('f'),btn=f.querySelector('.btn'),NA=f.dataset.na;
 const hissu=[...f.querySelectorAll('[required]')];
 const miru=r=>{const v=r.value.trim();
