@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セッションのお申し込み｜awai</title>
+<meta name="description" content="いのちの深呼吸・いのちのひもとき、オンラインの初回セッションのお申し込みページです。">
+<meta property="og:site_name" content="awai">
+<meta property="og:title" content="セッションのお申し込み｜awai">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awai.space/moushikomi/">
+<meta property="og:image" content="https://awai.space/assets/img/forest-path.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=15">
+<link rel="stylesheet" href="../assets/form.css?v=1">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="../"><img src="../assets/img/mark.svg" alt=""><span>awai</span></a>
+<nav aria-label="メニュー"><a href="../#jikan">ご一緒できる時間</a><a href="../kissa/">喫茶室あわい</a><a href="../annai/">ご案内とよくあるご質問</a><a class="pill" href="../annai/#moushikomi">ご予約・ご相談</a></nav>
+</div></header>
+<main>
+<div id="kaku">
+<section class="hero solo"><div class="words"><h1 class="tate">お申し込み<small>はじめての方へ</small></h1></div></section>
+<section class="band"><div class="narrow itsu">
+<p class="hi">いのちの深呼吸<br>いのちのひもとき</p>
+<p>オンライン（Zoom）　初回80分<br>20,000円（税込）<br>ハーブティーとお手紙つき</p>
+<p class="small">どちらにするかは、当日決めてもかまいません。<br>2回目以降の方は、メールで直接ご連絡ください。</p>
+</div></section>
+<section class="band" style="background:var(--bg2)"><div class="narrow">
+<form id="f" class="kinyu" novalidate data-mado="session" data-na="お申し込み">
+<div class="ran"><label class="na" for="namae">お名前</label><input type="text" id="namae" name="namae" aria-describedby="e-namae" autocomplete="name" maxlength="100" required data-ayamari="お名前をご記入ください。"><p class="ayamari" id="e-namae" role="alert"></p></div>
+<div class="ran"><label class="na" for="meru">メールアドレス</label><input type="email" id="meru" name="meru" aria-describedby="e-meru" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200" required data-ayamari="メールアドレスをご記入ください。"><p class="ayamari" id="e-meru" role="alert"></p></div>
+<fieldset class="ran"><legend>どのように知っていただきましたか<span class="nin">任意</span></legend>
+<div class="erabu tate-narabi"><label><input type="checkbox" name="shitta" value="noteの記事">noteの記事</label><label><input type="checkbox" name="shitta" value="メールマガジン">メールマガジン</label><label><input type="checkbox" name="shitta" value="知人の紹介">知人の紹介</label><label><input type="checkbox" name="shitta" value="ウェブサイト（awai.space）">ウェブサイト（awai.space）</label><label><input type="checkbox" name="shitta" value="小冊子「小さな手引き」">小冊子「小さな手引き」</label><label><input type="checkbox" name="shitta" value="DANRO">DANRO</label></div>
+<input type="text" name="sonota" aria-label="そのほかのきっかけ" placeholder="そのほか" maxlength="200"></fieldset>
+<h2 class="kugiri">ハーブティーのお届け先</h2>
+<p class="small">初回の前に、ハーブティーをお届けします。</p>
+<div class="ran"><label class="na" for="yubin">郵便番号<span class="nin">任意</span></label><input type="text" id="yubin" name="yubin" autocomplete="postal-code" inputmode="numeric" maxlength="20"></div>
+<div class="ran"><label class="na" for="jusho">ご住所<span class="nin">任意</span></label><p class="small" id="h-jusho">建物名・お部屋番号まで</p><textarea id="jusho" name="jusho" aria-describedby="h-jusho" autocomplete="street-address" rows="1" maxlength="300" style="min-height:3.2em"></textarea></div>
+<h2 class="kugiri">ご希望の日時</h2>
+<p class="small">朝9時から11時のあいだに始まります。土日祝も可能です。<br>（例）1月16日（土）10時から</p>
+<div class="ran"><label class="na" for="kibo1">第一希望</label><input type="text" id="kibo1" name="kibo1" aria-describedby="e-kibo1" autocomplete="off" maxlength="100" required data-ayamari="ご希望の日時をご記入ください。"><p class="ayamari" id="e-kibo1" role="alert"></p></div>
+<div class="ran"><label class="na" for="kibo2">第二希望</label><input type="text" id="kibo2" name="kibo2" aria-describedby="e-kibo2" autocomplete="off" maxlength="100" required data-ayamari="ご希望の日時を、もうひとつご記入ください。"><p class="ayamari" id="e-kibo2" role="alert"></p></div>
+<div class="ran"><label class="na" for="kibo3">第三希望<span class="nin">任意</span></label><input type="text" id="kibo3" name="kibo3" autocomplete="off" maxlength="100"></div>
+<div style="height:32px"></div>
+<div class="ran"><label class="na" for="omoi">今の想いやご関心</label><p class="small" id="h-omoi">セッションにご関心を持たれた背景や、ご質問、メッセージなどご自由にどうぞ</p><textarea id="omoi" name="omoi" aria-describedby="h-omoi e-omoi" rows="3" maxlength="4000" required data-ayamari="ひとことでも、お聞かせください。"></textarea><p class="ayamari" id="e-omoi" role="alert"></p></div>
+<div class="wana" aria-hidden="true"><label>この欄は空けておいてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="okuru"><p class="ayamari todokazu" id="todokazu" role="alert" hidden>うまく送れませんでした。<br>もう一度お試しいただくか、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfDRC0RaIfHCp2hIii4KgJleRJz1-H1HeyrfIhpy9_qjqiMwQ/viewform" target="_blank" rel="noopener">こちらのフォーム</a>からお送りください。</p><button class="btn" type="submit">申し込む</button>
+<p class="small" style="margin-top:28px">お預かりした情報は、ご連絡とセッションのご提供、ハーブティーのお届けのために使います。<br><a href="../hyouki/">個人情報のこと</a></p></div>
+</form>
+</div></section>
+</div>
+<section class="uketori" id="todoita" hidden>
+<div class="rings" aria-hidden="true"><b></b><i></i><i></i></div>
+<div role="status"><h2 tabindex="-1" id="orei"></h2>
+<p id="matsu">このまま、ひと呼吸<br>お待ちください。</p></div>
+<div id="uketotta" hidden>
+<p>48時間以内に、ご案内のメールを<br><span class="ate" id="ate"></span><br>へお送りします。</p>
+<p class="small">見当たらないときは、迷惑メールのフォルダをご確認のうえ、<br><a href="mailto:info@awai.space">info@awai.space</a> までお知らせください。</p>
+<p>お話しできることを楽しみにしています。</p>
+</div>
+</section>
+</main>
+<footer class="foot"><div class="in">
+<div class="col"><a class="brand" href="../"><img src="../assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
+<div class="col"><a href="../shinkokyu/">いのちの深呼吸</a><a href="../himotoki/">いのちのひもとき</a><a href="../hibiki/">いのちのひびき</a><a href="../annai/">ご案内とよくあるご質問</a><a href="../midlife/">中年期のゆらぎについて</a></div>
+<div class="col"><a href="../kissa/">喫茶室あわい</a><a href="../kyusoku/">嬉野で過ごす時間</a><a href="../journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
+<div class="col"><a href="../annai/#moushikomi">ご予約・ご相談</a><a href="../toiawase/">お問い合わせ</a><a href="../#tayori">風のたより</a></div>
+</div>
+<p class="small center" style="padding:0 20px 40px"><a href="../hyouki/" style="color:inherit">特定商取引法に基づく表記</a><br>© awai　佐藤 草</p>
+</footer>
+<script src="../assets/form.js?v=1"></script>
+</body>
+</html>
