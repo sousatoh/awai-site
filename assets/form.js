@@ -25,6 +25,9 @@ f.addEventListener('submit',async e=>{
   okuruchu=true;$('todokazu').hidden=true;
   const moto=new FormData(f),d=new URLSearchParams(moto);
   if(moto.has('shitta'))d.set('shitta',moto.getAll('shitta').join('、'));
+  // 受け取り口に欄がない項目（data-matome）は、見出しをつけて「内容」ひとつにまとめて送る
+  const mt=[...f.querySelectorAll('[data-matome]')];
+  if(mt.length){d.set('naiyo',[`【${f.dataset.dai}】`,...mt.map(r=>r.dataset.matome+'：'+(r.value.trim()||'（記入なし）'))].join('\n'));mt.forEach(r=>d.delete(r.name))}
   d.set('mado',f.dataset.mado);d.set('id',id);
   // 届くのを待たずに、すぐ画面を変える。「受けとりました」と出すのは、届いたと確かめてから
   basho=scrollY;
