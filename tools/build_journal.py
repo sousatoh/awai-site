@@ -43,7 +43,7 @@ def foot(depth):
     up = "../" * depth
     return f"""<footer class="foot"><div class="in">
 <div class="col"><a class="brand" href="{up}"><img src="{up}assets/img/mark.svg" alt=""><span>awai</span></a><span style="margin-top:8px">日々のあわいに、ゆるみのひとときを。</span></div>
-<div class="col"><a href="{up}shinkokyu/">いのちの深呼吸</a><a href="{up}himotoki/">いのちのひもとき</a><a href="{up}hibiki/">いのちのひびき</a><a href="{up}annai/">ご案内とよくあるご質問</a><a href="{up}midlife/">中年期のゆらぎについて</a></div>
+<div class="col"><a href="{up}shinkokyu/">いのちの深呼吸</a><a href="{up}himotoki/">いのちのひもとき</a><a href="{up}kikuhito/">聴くひとのひもとき</a><a href="{up}hibiki/">いのちのひびき</a><a href="{up}annai/">ご案内とよくあるご質問</a><a href="{up}midlife/">中年期のゆらぎについて</a></div>
 <div class="col"><a href="{up}kissa/">喫茶室あわい</a><a href="{up}kyusoku/">嬉野で過ごす時間</a><a href="{up}journal/">ジャーナル</a><a href="https://note.com/awaisou/" target="_blank" rel="noopener">note</a><a href="https://www.instagram.com/teaspace_awai/" target="_blank" rel="noopener">Instagram</a></div>
 <div class="col"><a href="{up}annai/#moushikomi">ご予約・ご相談</a><a href="{up}toiawase/">お問い合わせ</a><a href="{up}#tayori">風のたより</a></div>
 </div>
